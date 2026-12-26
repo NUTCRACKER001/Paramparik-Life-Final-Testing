@@ -1,0 +1,210 @@
+/* The moving parts of js/motion.js. The still picture is always the normal state; everything that moves uses transform and opacity. */
+.leafy,.leafy *,.err4,.err4 *,.wire,.wire *,.press,.press *{position:absolute;display:block;max-width:none}
+.is-away :is(.fin,.oil) *{animation-play-state:paused!important}
+
+/* ---------- LeafMascot ---------- */
+.leafy__turn,.leafy__body,.leafy__head{inset:0}
+.leafy__turn{transition:transform .22s cubic-bezier(.4,0,.3,1);transform-origin:51% 50%}
+.leafy.is-left .leafy__turn{transform:scaleX(-1)}
+.leafy__body,.leafy__head{transform-origin:55% 92%}
+.leafy__m{opacity:0}
+.leafy[data-mood=calm] .leafy__m--calm,.leafy[data-mood=look] .leafy__m--look,.leafy[data-mood=oh] .leafy__m--oh,.leafy[data-mood=focus] .leafy__m--focus,.leafy[data-mood=glad] .leafy__m--glad{opacity:1}
+.leafy[data-mood=calm] .leafy__m--blink{animation:leafBlink 4.4s 1s step-end infinite}
+@keyframes leafBlink{0%{opacity:0}94%{opacity:1}97.5%{opacity:0}}
+.leafy__arm{transform-origin:50% 13.5%;transition:transform .34s cubic-bezier(.3,1.3,.5,1)}
+.leafy__arm--l{transform:rotate(var(--al,24deg))}.leafy__arm--r{transform:rotate(var(--ar,-24deg))}
+.leafy__leg{transform-origin:38% 18%}
+.leafy.is-walking .leafy__leg{animation:leafStep .44s ease-in-out infinite alternate}
+.leafy.is-walking .leafy__leg--r{animation-direction:alternate-reverse}
+@keyframes leafStep{from{transform:rotate(-30deg)}to{transform:rotate(26deg)}}
+.leafy.is-walking .leafy__body{animation:leafBob .22s ease-in-out infinite alternate}
+@keyframes leafBob{from{transform:rotate(1.5deg)}to{transform:translateY(-2.4%) rotate(3.5deg)}}
+.leafy.is-walking .leafy__arm--l{animation:leafSwing .44s ease-in-out infinite alternate}
+@keyframes leafSwing{from{transform:rotate(38deg)}to{transform:rotate(-6deg)}}
+.leafy.is-glad{--al:150deg;--ar:-150deg}
+.leafy.is-glad .leafy__body{animation:leafGlad .62s 3 both}
+@keyframes leafGlad{0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.4,1)}16%{transform:scale(1.04,.94)}48%{transform:translateY(-9%) scale(.98,1.03) rotate(-3deg);animation-timing-function:cubic-bezier(.6,0,.8,.5)}82%{transform:scale(1.035,.95)}}
+
+/* ---------- AnimatedErrorSymbol ---------- */
+.err4{left:4%;top:3%;width:92%;aspect-ratio:2.38}
+.err4__float,.err4__n,.err4__glow{inset:0}
+.err4__n{inset:auto}
+.err4__n--a{transform:rotate(-7deg)}.err4__n--b{transform:rotate(6deg) translateX(3%)}
+.err4__glow{inset:-34% 12%;background:radial-gradient(closest-side,rgba(244,106,60,.36) 0,rgba(248,150,104,.16) 48%,rgba(248,150,104,0) 100%);opacity:.75}
+.err4__lamp{left:32%;top:-7%;width:36%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,214,140,.95) 0,rgba(255,150,80,.4) 42%,rgba(255,150,80,0) 100%);opacity:.5}
+.err4__shade{left:10%;top:108%;width:80%;height:13%;background:radial-gradient(50% 50% at 50% 50%,rgba(96,62,36,.2),rgba(96,62,36,0));opacity:.8}
+.err4__lit{opacity:.35}
+.err4__wave{left:50%;top:50%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;opacity:0;box-shadow:inset 0 0 0 2px rgba(232,92,58,.75),inset 0 0 22px rgba(240,116,78,.42)}
+/* one breath of four seconds: lamp, glow, wave and the leaf's glance all keep the same time */
+.err4__float{animation:errFloat 4s ease-in-out infinite}
+@keyframes errFloat{0%,100%{transform:none}50%{transform:translateY(-4.5%) rotate(.5deg)}}
+.err4__shade{animation:errShade 4s ease-in-out infinite}
+@keyframes errShade{0%,100%{transform:none;opacity:.8}50%{transform:scaleX(.93);opacity:.58}}
+.err4__lit,.err4__lamp{animation:errLit 4s 1.3s ease-in-out infinite backwards}
+@keyframes errLit{0%{opacity:0}7%{opacity:1}22%{opacity:.75}38%,50%{opacity:0}57%{opacity:.8}66%{opacity:.55}80%,100%{opacity:0}}
+.err4__glow{animation:errGlow 4s 1.3s ease-in-out infinite backwards}
+@keyframes errGlow{0%,100%{opacity:.5;transform:scale(.94)}9%{opacity:1;transform:scale(1.04)}45%{opacity:.55}}
+.err4__wave{animation:errWave 4s 1.5s cubic-bezier(.15,.55,.4,1) infinite backwards}
+.err4__wave--2{animation-delay:1.86s;animation-name:errWave2}
+@keyframes errWave{0%{opacity:0;transform:scale(.42)}6%{opacity:.6}62%,100%{opacity:0;transform:scale(2.5)}}
+@keyframes errWave2{0%{opacity:0;transform:scale(.42)}6%{opacity:.32}56%,100%{opacity:0;transform:scale(2.1)}}
+
+/* ---------- ConnectionAnimation ---------- */
+.wire,.wire__float,.wire__me,.wire__path,.wire__end{inset:0}
+.wire__sky{inset:-14% -18% -14% -14%;background:radial-gradient(closest-side,rgba(255,255,255,.95) 0,rgba(212,231,240,.6) 52%,rgba(212,231,240,0) 100%)}
+.wire__ground{left:50%;top:84%;width:29%;height:6%;background:radial-gradient(50% 50% at 50% 50%,rgba(60,92,110,.22),rgba(60,92,110,0));animation:linkGround 5.2s ease-in-out infinite}
+@keyframes linkGround{0%,100%{transform:none}50%{transform:scaleX(.9);opacity:.75}}
+.wire__float{animation:linkFloat 5.2s ease-in-out infinite;transform-origin:64% 62%}
+@keyframes linkFloat{0%,100%{transform:none}50%{transform:translateY(-3.4%) rotate(1.4deg)}}
+.wire__end{animation:linkDrift 7s ease-in-out infinite;transition:opacity .5s}
+@keyframes linkDrift{0%,100%{transform:none}50%{transform:translate(-1%,1.6%)}}
+.wire__me .leafy__body{animation:linkSway 3.4s ease-in-out infinite}
+@keyframes linkSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.6deg)}}
+.is-cut .wire__end{opacity:.62}
+.wire__dot{width:2.4%;height:2.4%;margin:-1.2%;transition:opacity .3s}
+.wire__dot.is-lamp{width:4.6%;height:4.6%;margin:-2.3%}
+.wire__dot u{inset:0;border-radius:50%;background:#7FA9BF;transition:transform .34s cubic-bezier(.3,1.5,.5,1),opacity .25s,background-color .25s}
+.wire__dot.is-lamp u{background:#fff;box-shadow:inset 0 0 0 2.5px #7FA9BF,0 2px 6px rgba(60,92,110,.2)}
+.wire__dot.is-lamp u::after{content:'';position:absolute;inset:22%;border-radius:50%;background:#4F92B8;transform:scale(0);transition:transform .34s cubic-bezier(.3,1.5,.5,1),background-color .25s}
+.wire__dot.is-lamp u::before{content:'';position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(96,166,206,.5),rgba(96,166,206,0));opacity:0;transition:opacity .3s}
+.wire__dot b{inset:26%;border-radius:50%;background:#8FB4C8;opacity:0;transition:transform .5s cubic-bezier(.3,.7,.3,1),opacity .3s}
+/* broken: the middle has come apart, the far side has gone quiet */
+.is-cut .wire__dot:not(.is-on){opacity:.42}
+.is-cut .wire__dot.is-mid:not(.is-on){opacity:1}
+.is-cut .wire__dot.is-mid:not(.is-on) u{opacity:0;transform:scale(0)}
+.is-cut .wire__dot.is-mid:not(.is-on) b{opacity:.75;transform:translate(var(--x),var(--y))}
+/* joined up as far as the check has come */
+.wire__dot.is-on u{transition-delay:calc((var(--i) - 1) * 18ms)}
+.wire__dot.is-on.is-lamp u::after{transform:none}.wire__dot.is-on.is-lamp u::before{opacity:1}
+.is-back .wire__dot u{background-color:var(--leaf);transition-delay:calc(var(--i) * 38ms)}
+.is-back .wire__dot.is-lamp u{background-color:#fff;box-shadow:inset 0 0 0 2.5px var(--leaf),0 2px 8px rgba(22,138,56,.28)}
+.is-back .wire__dot.is-lamp u::after{background:var(--leaf);transform:none;transition-delay:calc(var(--i) * 38ms)}
+.is-back .wire__dot.is-lamp u::before{background:radial-gradient(closest-side,rgba(80,186,100,.5),rgba(80,186,100,0));opacity:1}
+/* something is travelling along it: only while the shop is really being asked */
+.is-trying .wire__dot.is-on:not(.is-lamp) u,.is-checking .wire__dot:not(.is-lamp) u{animation:linkWave 1.2s calc(var(--i) * 60ms) ease-in-out infinite}
+@keyframes linkWave{0%,55%,100%{transform:none}25%{transform:scale(1.6)}}
+.wire__warn{width:11%;aspect-ratio:1;margin:-5.5% 0 0 -5.5%;border-radius:50%;background:linear-gradient(180deg,#7FA3B7,#5F889F);box-shadow:0 0 0 3px #fff,0 5px 14px rgba(60,92,110,.32);opacity:0;transform:scale(.3);transition:transform .34s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.wire__warn svg{inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round}
+.is-cut:not(.is-trying) .wire__warn{opacity:1;transform:none}
+.is-cut:not(.is-trying) .wire__warn::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(110,157,184,.6);animation:linkRing 3s ease-out infinite}
+@keyframes linkRing{0%{opacity:0;transform:none}8%{opacity:.8}60%,100%{opacity:0;transform:scale(1.9)}}
+.is-trying .wire .leafy,.is-checking .wire .leafy{--ar:-118deg}
+.is-back .wire .leafy{--al:150deg;--ar:-150deg}
+.is-back .wire .leafy__body{animation:leafGlad .62s .3s 2 both}
+.is-back .wire__parcel{animation:linkHop .7s .42s both}
+@keyframes linkHop{0%,100%{transform:none}35%{transform:translateY(-9%) rotate(-3deg)}65%{transform:scale(1.03,.97)}}
+
+/* ---------- OilMachineRepairAnimation ---------- */
+.press,.press__it,.press__loose{inset:0}
+.press{left:-4%;right:4%}
+.press__sun{inset:-12% -16% -10%;background:radial-gradient(closest-side,rgba(255,248,222,.95) 0,rgba(255,232,176,.5) 50%,rgba(255,232,176,0) 100%)}
+.press__shade{left:12%;top:78%;width:66%;height:13%;background:radial-gradient(50% 50% at 50% 50%,rgba(84,52,18,.36),rgba(84,52,18,.13) 55%,rgba(84,52,18,0))}
+.press__shade--bowl{left:0;top:80.5%;width:23%;height:6.5%}
+.press__leaf{transition:transform .5s cubic-bezier(.45,.05,.5,.95)}
+.press__leaf::before{content:'';position:absolute;left:30%;top:91%;width:44%;height:9%;background:radial-gradient(50% 50% at 50% 50%,rgba(60,58,20,.34),rgba(60,58,20,0))}
+.press__pestle{transform-origin:72.2% 90.2%}
+.press__cog{transform-origin:50% 50%}
+.press__loose{transform-origin:71.18% 55.67%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.press:is([data-act=fail],[data-act=look],[data-act=mend]) .press__loose{transform:translate(1.1%,1.3%) rotate(13deg)}
+.press[data-act=fail] .press__it{animation:pressShake .16s 7 linear}
+@keyframes pressShake{0%,100%{transform:none}25%{transform:translate(-.5%,.15%) rotate(-.25deg)}75%{transform:translate(.5%,-.1%) rotate(.25deg)}}
+.press[data-act=tap] .press__it{animation:pressShake .2s .3s 2 linear}
+
+/* the oil: a column with light running down it, never a flat stripe */
+.press__stream{left:9.95%;top:60.2%;width:2.7%;height:17%;border-radius:40% 40% 46% 46%/8% 8% 6% 6%;overflow:hidden;transform-origin:50% 0;background:linear-gradient(90deg,#B86A06 0,#F2B02C 26%,#FFE79A 42%,#F0A51E 60%,#A95D04 100%);transition:transform .75s cubic-bezier(.4,0,.3,1),opacity .3s}
+.press__stream b{left:0;top:-100%;width:100%;height:200%;background:repeating-linear-gradient(180deg,rgba(255,250,214,0) 0,rgba(255,250,214,.62) 9%,rgba(255,250,214,0) 19%,rgba(160,84,0,.22) 25%);animation:oilRun .95s linear infinite}
+@keyframes oilRun{to{transform:translateY(50%)}}
+.press[data-act=run] .press__stream{transform:scaleX(.5)}
+.press:is([data-act=fail],[data-act=look],[data-act=mend],[data-act=tap]) .press__stream{transform:scale(.18,0);opacity:0;transition:transform 1s cubic-bezier(.5,0,.7,.4),opacity .2s .85s}
+.press[data-act=pour] .press__stream{transform:scaleX(1.5)}
+.press__ripple{left:6.3%;top:75.7%;width:10%;height:2.2%;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,240,176,.85);opacity:0;animation:pressRipple 1.4s ease-out infinite}
+.press__ripple--2{animation-delay:.7s}
+.press:is([data-act=fail],[data-act=look],[data-act=mend],[data-act=tap]) .press__ripple{visibility:hidden}
+@keyframes pressRipple{0%{opacity:0;transform:scale(.2)}25%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
+.press__drop{left:10.4%;top:60.5%;width:1.8%;height:2.5%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 36% 62%,#FFE9A3 0,#F0A51E 46%,#B46705 100%);opacity:0}
+.press:is([data-act=look],[data-act=mend],[data-act=fail]) .press__drop{animation:pressDrop 1.7s 1.1s infinite backwards}
+.press:is([data-act=look],[data-act=mend],[data-act=fail]) .press__drop--2{animation-delay:1.95s}
+@keyframes pressDrop{0%{opacity:0;transform:scale(.2)}22%{opacity:1;transform:scale(.9,1)}42%{opacity:1;transform:translateY(12%) scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}66%{opacity:1;transform:translateY(610%) scale(.86,1.2)}68%,100%{opacity:0;transform:translateY(610%)}}
+.press__glow{left:-6%;top:58%;width:36%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,206,84,.75),rgba(255,206,84,0));opacity:0;transform:scale(.6);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.press:is([data-act=flow],[data-act=pour]) .press__glow{opacity:.75;transform:none}.press[data-act=pour] .press__glow{opacity:1;transform:scale(1.9)}
+.press__spark{height:auto;fill:#EDBE4B;opacity:0}
+.press:is([data-act=flow],[data-act=pour]) .press__spark{animation:pressSpark 1.5s calc(var(--k) * 170ms + .25s) ease-in-out infinite backwards}
+@keyframes pressSpark{0%,100%{opacity:0;transform:translateY(40%) scale(.2) rotate(-20deg)}45%{opacity:1;transform:none}75%{opacity:0;transform:translateY(-60%) scale(.5) rotate(20deg)}}
+.press__box{opacity:0}.press.has-box-a .press__box--a,.press.has-box-b .press__box--b{opacity:1}
+.leafy__carry{opacity:0;transform-origin:50% 0}
+.leafy.has-carry{--ar:-6deg}.leafy.has-carry .leafy__carry{opacity:1}
+.leafy.has-carry.is-walking .leafy__carry{animation:leafCarry .44s ease-in-out infinite alternate}
+@keyframes leafCarry{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.leafy.is-bending{--ar:-4deg}.leafy.is-bending .leafy__body{animation:leafBend .58s cubic-bezier(.4,0,.4,1) both}
+@keyframes leafBend{0%,100%{transform:none}50%{transform:rotate(13deg) scale(1.03,.93)}}
+.leafy.is-startled .leafy__body{animation:leafStart .72s both}
+@keyframes leafStart{0%,100%{transform:none}26%{transform:translateY(-7%) rotate(-5deg)}52%{transform:scale(1.04,.94)}76%{transform:rotate(2deg)}}
+.leafy.is-peering .leafy__head{animation:leafPeer 1s ease-in-out both}
+@keyframes leafPeer{0%,100%{transform:none}30%{transform:rotate(9deg)}62%{transform:rotate(5deg) translateY(1.5%)}}
+/* both hands of the clock: spanner and arm swing by the same beat, so the hand stays on the handle */
+.press__spanner{transform-origin:50% 13.9%;transform:translate(150%,60%) rotate(20deg) scale(.6);opacity:0;transition:transform .34s cubic-bezier(.3,1.2,.5,1),opacity .18s}
+.press[data-act=mend] .press__spanner{opacity:1;transform:rotate(-26deg);animation:pressTurn .9s .34s 2.62 ease-in-out}
+@keyframes pressTurn{0%,100%{transform:rotate(-26deg)}45%{transform:rotate(-6deg)}}
+.press[data-act=mend] .press__cog{filter:none}
+.leafy.is-reaching{--ar:-154deg}
+.leafy.is-reaching .leafy__arm--r{animation:leafWrench .9s .34s 2.62 ease-in-out}
+@keyframes leafWrench{0%,100%{transform:rotate(-154deg)}45%{transform:rotate(-131deg)}}
+.leafy.is-reaching .leafy__body{animation:leafHeave .9s .34s 2.62 ease-in-out}
+@keyframes leafHeave{0%,100%{transform:none}45%{transform:rotate(-2.5deg) scale(1.015,.985)}}
+.leafy.is-tapping .leafy__arm--r{animation:leafTap .3s 3 ease-in-out}
+@keyframes leafTap{0%,100%{transform:rotate(-70deg)}50%{transform:rotate(-104deg)}}
+
+/* ---------- LiquidOilTransition ---------- */
+.oil{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:140;overflow:hidden;contain:strict;pointer-events:auto}
+.oil.is-falling{pointer-events:none}
+.oil__sheet{--h:clamp(84px,15vh,150px);position:absolute;left:0;right:0;top:calc(var(--h) * -1);bottom:-2px;transform:translate3d(0,101%,0);will-change:transform}
+.oil__edge{position:absolute;left:0;top:0;width:200%;height:calc(var(--h) + 1px);transform-origin:50% 100%;will-change:transform}
+.oil__edge svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.oil__body{position:absolute;left:0;right:0;top:var(--h);bottom:0}
+.oil__sheet--c{--o1:#FFE08A;--o2:#F9CB55;--o3:#F2B233;opacity:.72}
+.oil__sheet--b{--o1:#FBCB50;--o2:#EFAA25;--o3:#DE9214;opacity:.9}
+.oil__sheet--a{--o1:#F9C64B;--o2:#EBA31F;--o3:#D98B0F}
+.oil__s1{stop-color:var(--o1)}.oil__s2{stop-color:var(--o2)}.oil__s3{stop-color:var(--o3)}
+.oil__gloss{fill:#FFF6CF;opacity:.78}.oil__sheet--c .oil__gloss{opacity:.5}
+.oil__body{background:var(--o3)}
+.oil__sheet--a .oil__body{background:radial-gradient(90% 30% at 22% 34%,rgba(255,221,120,.7),rgba(255,221,120,0)),radial-gradient(80% 40% at 86% 62%,rgba(255,206,92,.55),rgba(255,206,92,0)),linear-gradient(180deg,#D98B0F 0,#E39A18 28%,#CF7F0A 66%,#B0650A 100%)}
+.oil__shine{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,250,222,.85),rgba(255,244,190,0));left:6%;top:9%;width:58%;height:7%;transform:rotate(-9deg)}
+.oil__shine--2{left:46%;top:42%;width:62%;height:5%;transform:rotate(7deg);opacity:.6}.oil__shine--3{left:-8%;top:70%;width:56%;height:6%;transform:rotate(-5deg);opacity:.5}
+.oil__body b{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,252,228,.95) 0,rgba(255,224,130,.5) 28%,rgba(255,214,110,.16) 62%,rgba(255,240,180,.55) 100%);animation:oilBubble 2.4s calc(var(--k) * -.5s) ease-in infinite}
+@keyframes oilBubble{from{transform:translate3d(0,30px,0) scale(.7);opacity:0}25%{opacity:.9}to{transform:translate3d(6px,-150px,0) scale(1.1);opacity:0}}
+.oil__sheet--a .oil__edge{animation:oilSlide 5.2s linear infinite}.oil__sheet--b .oil__edge{animation:oilSlide 7s linear infinite reverse}.oil__sheet--c .oil__edge{animation:oilSlide 6s linear infinite}
+@keyframes oilSlide{to{transform:translate3d(-50%,0,0)}}
+.oil.is-rising .oil__sheet--c{animation:oilRiseC 1.18s cubic-bezier(.42,.02,.3,1) both}
+.oil.is-rising .oil__sheet--b{animation:oilRiseB 1.3s .09s cubic-bezier(.46,.02,.3,1) both}
+.oil.is-rising .oil__sheet--a{animation:oilRiseA 1.42s .19s cubic-bezier(.5,.02,.28,1) both}
+@keyframes oilRiseA{0%{transform:translate3d(0,101%,0)}22%{transform:translate3d(0,86%,0)}100%{transform:none}}
+@keyframes oilRiseB{0%{transform:translate3d(0,101%,0)}20%{transform:translate3d(0,83%,0)}100%{transform:none}}
+@keyframes oilRiseC{0%{transform:translate3d(0,101%,0)}18%{transform:translate3d(0,80%,0)}100%{transform:none}}
+.oil.is-rising .oil__sheet svg{animation:oilSwell 1.5s ease-in-out both;transform-origin:50% 100%}
+@keyframes oilSwell{0%{transform:scaleY(.35)}45%{transform:scaleY(1.35)}100%{transform:scaleY(.8)}}
+.oil.is-falling .oil__sheet--a{animation:oilFallA 1.15s cubic-bezier(.55,.02,.55,1) both}
+.oil.is-falling .oil__sheet--b{animation:oilFallB 1.25s .16s cubic-bezier(.55,.02,.55,1) both}
+.oil.is-falling .oil__sheet--c{animation:oilFallC 1.4s .34s cubic-bezier(.5,.02,.6,1) both}
+@keyframes oilFallA{from{transform:none}to{transform:translate3d(0,101%,0)}}
+@keyframes oilFallB{from{transform:none}to{transform:translate3d(0,101%,0)}}
+@keyframes oilFallC{from{transform:none}to{transform:translate3d(0,101%,0)}}
+.oil.is-falling .oil__sheet svg{animation:oilCling 1.3s ease-in-out both;transform-origin:50% 100%} /* the edge is drawn out as it runs down */
+@keyframes oilCling{0%{transform:scaleY(.8)}55%{transform:scaleY(2.1)}100%{transform:scaleY(1.3)}}
+
+/* ---------- RecoveryActionButton ---------- */
+.rab{position:relative;overflow:hidden;isolation:isolate}
+.rab__t{position:relative;z-index:1}
+.rab__fill,.rab__go{position:absolute;opacity:0;pointer-events:none}
+.rab__fill{inset:0;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.26));transform:scaleX(0);transform-origin:0 50%}
+.rab__go{left:0;top:0;bottom:0;width:26%;background:radial-gradient(50% 60% at 50% 50%,rgba(255,255,255,.62),rgba(255,255,255,0))}
+.rab[data-state=checking]{cursor:progress;background:linear-gradient(180deg,#2f8f4c,#1d7a3a)}
+.rab[data-state=checking] .rab__fill{opacity:1;transform:scaleX(.92);transition:transform 6s cubic-bezier(.05,.75,.2,1)}
+.rab[data-state=checking] .rab__go{opacity:1;animation:rabGo 1.15s ease-in-out infinite}
+@keyframes rabGo{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+.rab__ok{position:relative;z-index:1;width:0;height:22px;margin-right:-8px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22}
+.rab[data-state=ok]{background:linear-gradient(180deg,#2fb458,#1c9743)}
+.rab[data-state=ok] .rab__ok{width:22px;margin-right:0;stroke-dashoffset:0;transition:stroke-dashoffset .4s .08s ease-out}
+.rab[data-state=failed]{animation:rabNo .42s ease-in-out}
+@keyframes rabNo{0%,100%{transform:none}25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+
+@media(prefers-reduced-motion:reduce){:is(.leafy,.err4,.wire,.press,.rab) *,:is(.leafy,.err4,.wire,.press,.rab) *::before,:is(.leafy,.err4,.wire,.press,.rab) *::after,.leafy,.rab,.wire__warn::after{animation:none!important;transition:none!important}.rab[data-state=checking] .rab__go{opacity:0}}

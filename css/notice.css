@@ -1,0 +1,168 @@
+/* Order not placed · no connection · checking · shop down · page not found (js/notice.js). The moving parts are in motion.css.
+   Layout, type, card and buttons come from order-done.css (.fin).
+   As there: the finished picture is the normal state, ".is-playing" adds the entrance once, and only transform and opacity move. */
+body.has-notice{padding-bottom:0}
+body:is(.has-notice,.is-lost) :is(.fab-wa,.cartbar){display:none!important}
+body.is-lost{padding-bottom:0}
+.ntc.fin{margin-top:calc(var(--nh,124px) * -1);padding-top:var(--nh,124px)} /* its colours begin behind the header */
+.ntc--denied{background:radial-gradient(120% 60% at 50% 20%,#FFFEFA 0,#FCF8EE 40%,#F7F2E4 100%)}
+.ntc--link{background:radial-gradient(120% 62% at 50% 20%,#fff 0,#FAFBF4 36%,#EFF5F3 74%,#E8F1F0 100%)}
+.ntc .fin__in{justify-content:center;padding-top:14px;padding-bottom:12px}
+.ntc--link .fin__in{justify-content:flex-start;padding-top:max(12px,3svh)} /* the scene stays put when words and buttons change */
+.ntc .fin__head{margin-top:6px}
+.ntc .fin__head h1{text-transform:none;font-size:clamp(1.12rem,5.9vw,1.95rem);text-wrap:balance}
+.ntc .fin__head h1+p{color:#4d5a4b;font-weight:500;max-width:35ch;margin-inline:auto;text-wrap:pretty}
+.ntc .btn[aria-disabled=true]:not(.rab){opacity:.7;cursor:progress}
+
+/* ---------- order not placed ---------- */
+.ntc--denied .fin__stage{--s:min(58vw,27svh,250px)}
+.ntc--denied .fin__foot{margin-top:4px}
+.ntc__box,.ntc__box img{transform-origin:50% 90%}
+.ntc__box{position:absolute;inset:0}
+.ntc--denied .fin__shadow{top:78%;background:radial-gradient(50% 50% at 50% 50%,rgba(70,62,36,.30),rgba(70,62,36,.11) 52%,rgba(70,62,36,0))}
+.ntc__halo{border-radius:50%;background:radial-gradient(circle,rgba(233,122,92,.26) 0,rgba(240,160,130,.10) 46%,rgba(240,160,130,0) 70%)}
+.ntc__lip{opacity:0} /* the front wall again, only while the sign comes up from behind it */
+.ntc__card{grid-template-columns:auto minmax(0,1fr);gap:0 14px;padding:16px;align-items:start}
+.ntc__ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#FCEBE4;color:#B5432B}
+.ntc__card h2{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.ntc__card h2+p{margin-top:3px;font-size:14.5px;line-height:1.45;color:#4d5a4b;overflow-wrap:anywhere}
+.ntc__note{margin-top:8px;font-size:13.5px;line-height:1.45;font-weight:600;color:#8f3a24}
+.ntc__safe{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:14px;background:#EDF2E4;color:#38512f;font-size:13.5px;font-weight:500;line-height:1.35}
+.ntc__safe .i{width:17px;height:17px;color:#5B7F4A;stroke-width:2.4}
+
+/* ---------- no connection ---------- */
+.ntc--link .fin__stage{--s:min(86vw,40svh,350px)}
+.fin__bar .is-gone{visibility:hidden}
+.ntc__info{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 0 0 1px #DCE8EA;font-size:13.5px;line-height:1.45;color:#3f5059}
+.ntc__info .i{width:18px;height:18px;margin-top:1px;color:#4B7E9A}
+.ntc__still{min-height:22px;margin-top:8px;font-size:13.5px;font-weight:600;color:#35607A;text-align:center}
+.ntc__foot{margin-top:2px;font-size:13.5px;color:#5c6b66;text-align:center}
+.ntc--link .fin__bar{background:linear-gradient(180deg,rgba(236,243,241,0),#EBF3F1 16px)}
+.ntc--denied .fin__bar{background:linear-gradient(180deg,rgba(248,243,230,0),#F8F3E6 16px)}
+
+/* the strip under the header: offline while browsing, and "Connection restored" */
+.netpill{position:fixed;z-index:118;left:50%;top:84px;max-width:min(92vw,420px);display:flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:var(--r-pill);background:#fff;color:#33464f;font-size:13.5px;font-weight:600;line-height:1.3;box-shadow:0 0 0 1px #DCE8EA,var(--sh-2);transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:transform .32s var(--ease),opacity .25s}
+.netpill.is-on{transform:translate(-50%,0);opacity:1}
+.netpill i{flex:none;width:9px;height:9px;border-radius:50%;background:#6E9DB8;box-shadow:0 0 0 4px rgba(110,157,184,.18)}
+.netpill.is-ok{color:var(--deep);box-shadow:0 0 0 1px #D5EAD6,var(--sh-2)}.netpill.is-ok i{background:var(--leaf);box-shadow:0 0 0 4px rgba(50,168,82,.16)}
+body.has-netpill .toasts{top:180px}
+
+@media(max-width:719px){body:is(.has-notice,.is-lost) .foot{display:none}body:is(.has-notice,.is-lost) .view.is-active{animation:none}}
+@media(max-width:719px) and (max-height:700px){body:is(.has-notice,.is-lost) .hdr .search{display:none}.ntc.fin .fin__stage{--s:min(48vw,24svh,190px)}.ntc--link.fin .fin__stage{--s:min(64vw,31svh,220px)}.ntc--denied .fin__in{padding-top:4px;padding-bottom:6px}.ntc__card{padding:12px 14px}.ntc__safe{margin-top:10px;padding:8px 10px}}
+@media(max-width:719px) and (max-height:600px){.ntc--link .fin__in{padding-top:8px}.ntc.fin .fin__stage{--s:min(38vw,20svh,130px)}.ntc--link.fin .fin__stage{--s:min(50vw,26svh,150px)}.ntc .fin__head h1+p{margin-top:4px;font-size:13.5px}.ntc__card{margin-top:8px}.ntc__card h2+p{font-size:13.5px}}
+@media(min-width:720px){
+  body:is(.has-notice,.is-lost) .foot{margin-top:0}
+  .ntc.fin{padding:calc(var(--nh,96px) + 16px) 0 24px;min-height:min(100vh,820px)}
+  .ntc .fin__in{flex:none;padding-top:14px}
+  .ntc.fin .fin__stage{--s:min(32vh,280px)}.ntc--link.fin .fin__stage{--s:min(38vh,340px)}
+  .ntc--link .fin__body{min-height:46px}.ntc--link .fin__bar{min-height:92px}
+  .ntc--link .fin__bar{padding-top:10px}
+  .ntc__card{padding:20px 22px}
+}
+
+/* ---------- entrance: the parcel comes in, opens, the sign rises, the parcel closes ---------- */
+.ntc.is-playing .fin__stage{animation:none}
+.ntc.is-playing :is(.ntc__box,.ntc__lid,.ntc__warn){will-change:transform}
+.ntc--denied.is-playing .fin__shadow{animation:ntcShade .7s both}
+@keyframes ntcShade{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.is-playing .ntc__box{animation:ntcIn .74s both,ntcShut .34s 2.02s both;animation-composition:replace,add}
+@keyframes ntcIn{0%{opacity:0;transform:translateY(20%) scale(.72);animation-timing-function:cubic-bezier(.2,.7,.3,1)}30%{opacity:1}62%{transform:translateY(-1.6%) scale(1.02);animation-timing-function:cubic-bezier(.4,0,.4,1)}100%{opacity:1;transform:none}}
+@keyframes ntcShut{0%,100%{transform:scale(1)}45%{transform:scale(1.012,.982)}}
+.is-playing .ntc__lid{transform-origin:10% 62%;animation:ntcLid 1.42s .72s both}
+@keyframes ntcLid{0%{transform:none;animation-timing-function:cubic-bezier(.3,.1,.2,1)}32%{transform:translateY(-32%) rotate(-19deg);animation-timing-function:cubic-bezier(.4,0,.6,1)}62%{transform:translateY(-29%) rotate(-17deg);animation-timing-function:cubic-bezier(.5,0,.4,1)}92%{transform:translateY(1.5%);animation-timing-function:ease-out}100%{transform:none}}
+.is-playing .ntc__warn{transform-origin:50% 60%;animation:ntcWarn .84s 1.1s both}
+.is-playing .ntc__lip{animation:ntcLip .5s 1.06s step-end both}
+@keyframes ntcLip{0%{opacity:1}100%{opacity:0}}
+@keyframes ntcWarn{0%{opacity:0;transform:translateY(150%) scale(.55);animation-timing-function:cubic-bezier(.2,.7,.3,1)}14%{opacity:1}62%{transform:translateY(-9%) scale(1.04);animation-timing-function:cubic-bezier(.4,0,.4,1)}100%{opacity:1;transform:none}}
+.is-playing .ntc__halo{animation:finFade .6s 1.5s both}
+.ntc--denied.is-playing .fin__head h1{--d:2.04s}.ntc--denied.is-playing .fin__head p{--d:2.12s}.ntc--denied.is-playing .fin__card{--d:2.2s}.ntc--denied.is-playing .fin__bar{--d:2.26s}.ntc--denied.is-playing .fin__foot{--d:2.32s}
+
+/* ---------- entrance: the message sets off for the shop, the path breaks, the leaf is startled ---------- */
+.is-playing :is(.wire__sky,.wire__ground){animation:finFade .6s both}
+.is-playing .wire__parcel{animation:ntcAir .8s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ntcAir{from{opacity:0;transform:translateY(16%) scale(.86)}to{opacity:1;transform:none}}
+.is-playing .wire__end img{animation:ntcAir .7s .22s cubic-bezier(.2,.7,.2,1) both}
+.is-playing .wire__me{animation:ntcSide .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ntcSide{from{opacity:0;transform:translateX(-14%)}to{opacity:1;transform:none}}
+.is-playing .wire__dot{animation:ntcDot .34s calc(.5s + var(--i) * 48ms) cubic-bezier(.3,1.4,.5,1) both}
+@keyframes ntcDot{from{opacity:0;transform:scale(0)}}
+.is-cut.is-playing .is-far{animation-name:ntcFar;animation-duration:.8s}
+@keyframes ntcFar{0%{opacity:0;transform:scale(0)}45%,60%{opacity:1;transform:none}100%{opacity:.42}}
+.is-cut.is-playing .wire__dot.is-mid:not(.is-on) u{animation:ntcSnap .34s 1.44s both}
+@keyframes ntcSnap{0%{opacity:1;transform:none}40%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(0)}}
+.is-cut.is-playing .wire__dot.is-mid:not(.is-on) b{animation:ntcBit .8s calc(1.56s + var(--w)) cubic-bezier(.15,.7,.3,1) both}
+@keyframes ntcBit{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:.75;transform:translate(var(--x),var(--y))}}
+.is-cut.is-playing .wire__warn{animation:ntcPop .42s 1.66s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes ntcPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.is-cut.is-playing .wire .leafy__m--calm{animation:ntcGone .16s 1.6s both}@keyframes ntcGone{from{opacity:1}to{opacity:0}}
+.is-cut.is-playing .wire .leafy__m--oh{animation:finFade .12s 1.58s both}
+.is-cut.is-playing .wire .leafy__turn{animation:ntcStart .74s 1.54s both}
+@keyframes ntcStart{0%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.3,1)}28%{transform:translateY(-5.5%) rotate(-5deg);animation-timing-function:cubic-bezier(.5,0,.7,.5)}52%{transform:scale(1.03,.96)}74%{transform:rotate(2.5deg)}100%{transform:none}}
+.ntc--link.is-playing .fin__head h1{--d:1.9s}.ntc--link.is-playing .fin__head p{--d:1.98s}.ntc--link.is-playing .fin__body{--d:2.06s}.ntc--link.is-playing .fin__bar{--d:2.12s}.ntc--link.is-playing .fin__foot{--d:2.2s}
+.is-checking.is-playing .fin__head h1{--d:.15s}.is-checking.is-playing .fin__head p{--d:.22s}.is-checking.is-playing :is(.fin__body,.fin__bar,.fin__foot){--d:.3s}
+
+/* ---------- the shop is down: the leaf mends the oil press ---------- */
+.ntc--service{background:radial-gradient(120% 62% at 50% 22%,#FFFDF4 0,#FDF6E2 42%,#F8F0DA 100%)}
+.ntc--service .fin__in{justify-content:flex-start;padding-top:6px}
+.ntc--service .fin__stage{--s:min(94vw,45svh,400px);height:calc(var(--s) * .82)}
+.ntc--service .fin__set{top:-10.5%}
+.ntc--service .fin__head{margin-top:8px}
+.svc{width:100%;margin:14px 0 0;padding:4px 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #EFE6CD,0 10px 30px rgba(110,84,30,.07)}
+.svc div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;font-size:14px}.svc div+div{border-top:1px solid #F4EEDD}
+.svc dt{flex:none;color:#6d6a58}.svc dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:359px){.svc div{font-size:12.5px!important;gap:8px}}
+.svc i{display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#D9930F;box-shadow:0 0 0 4px rgba(233,163,31,.2)}
+.svc .is-ok{color:var(--deep)}.svc .is-ok i{background:var(--leaf);box-shadow:0 0 0 4px rgba(50,168,82,.16)}
+.ntc--service .ntc__info{width:100%;margin-top:10px;box-shadow:0 0 0 1px #EFE6CD;color:#5a4f35}.ntc--service .ntc__info .i{color:#A9750F}
+.ntc--service .fin__bar{background:linear-gradient(180deg,rgba(249,242,222,0),#F9F2DE 16px)}
+.ntc--service.is-playing .fin__stage{animation:ntcAir .8s cubic-bezier(.2,.7,.2,1) both}
+.ntc--service.is-playing .fin__head h1{--d:.35s}.ntc--service.is-playing .fin__head p{--d:.43s}.ntc--service.is-playing :is(.svc,.ntc__info){animation:finUp .5s .52s cubic-bezier(.2,.7,.2,1) both}.ntc--service.is-playing .fin__foot{--d:.6s}.ntc--service.is-playing .fin__bar{--d:.62s}
+
+/* ---------- a page that doesn't exist ---------- */
+.ntc--lost{background:radial-gradient(120% 60% at 50% 22%,#FFFEFA 0,#FBF8EC 40%,#EFF3E2 100%)}
+.ntc--lost .fin__stage{--s:min(92vw,45svh,390px);height:calc(var(--s) * .93);pointer-events:auto}
+.ntc--lost .fin__set{top:0}
+.lost__sun{inset:-6% -14% 2%;background:radial-gradient(closest-side,rgba(214,228,194,.85) 0,rgba(226,235,208,.5) 55%,rgba(226,235,208,0) 100%)}
+.lost__shade{left:32%;top:91.5%;width:36%;height:6%;background:radial-gradient(50% 50% at 50% 50%,rgba(38,62,30,.32),rgba(38,62,30,0))}
+.lost__sign{position:absolute;inset:0;transform-origin:50% 22%}
+.lost__leaf{position:absolute;left:25%;top:46%;width:50%;height:50%;border-radius:40%;touch-action:manipulation}
+.lost__code{font-size:12.5px!important;font-weight:800;letter-spacing:.09em;color:#B5432B!important;margin-bottom:6px}
+/* the glance up at the sign, a moment after each wave: same four seconds as the sign */
+.lost__leaf .leafy__turn{animation:lostIn 1s .42s cubic-bezier(.2,.7,.2,1) backwards}
+.lost__leaf .leafy__body{animation:lostFloat 4s ease-in-out infinite}
+@keyframes lostFloat{0%,100%{transform:translateY(-1.5%)}50%{transform:translateY(1%)}}
+.lost__leaf .leafy__head{animation:lostNod 4s 1.62s ease-in-out infinite backwards}
+@keyframes lostNod{0%,46%,100%{transform:none}10%{transform:rotate(-6.5deg) translateY(-1.5%)}20%{transform:rotate(-4deg)}32%{transform:rotate(2.5deg)}}
+.lost__leaf .leafy[data-mood=calm] .leafy__m--oh{animation:lostOh 4s 1.62s step-end infinite}
+@keyframes lostOh{0%,30%{opacity:0}4%{opacity:1}}
+.lost__leaf .leafy[data-mood=calm] .leafy__m--calm{animation:lostCalm 4s 1.62s step-end infinite}
+@keyframes lostCalm{0%,30%{opacity:1}4%{opacity:0}}
+.lost__leaf .leafy[data-mood=calm] .leafy__m--blink{animation:lostBlink 4s 1.62s step-end infinite}
+@keyframes lostBlink{0%{opacity:0}66%{opacity:1}70%{opacity:0}}
+.ntc--lost.is-playing .fin__stage{animation:none}
+.ntc--lost.is-playing .lost__sign{animation:lostSign .8s .05s both}
+@keyframes lostSign{0%{opacity:0;transform:scale(.55);animation-timing-function:cubic-bezier(.2,.7,.3,1)}30%{opacity:1}64%{transform:scale(1.05);animation-timing-function:cubic-bezier(.4,0,.4,1)}100%{opacity:1;transform:none}}
+@keyframes lostIn{0%{opacity:0;transform:translate(-46%,-18%) rotate(-24deg) scale(.86)}30%{opacity:1}100%{opacity:1;transform:none}}
+.ntc--lost.is-playing .lost__shade{animation:finFade .5s .9s both}
+.ntc--lost.is-playing .fin__head p{--d:.86s}.ntc--lost.is-playing .fin__head .lost__code{--d:.7s}.ntc--lost.is-playing .fin__head h1{--d:.78s}
+.ntc--lost.is-playing .fin__bar{--d:.96s}.ntc--lost.is-playing .fin__bar .btn{animation:lostBtn .55s 1s cubic-bezier(.2,.9,.3,1.1) both}.ntc--lost.is-playing .fin__bar .btn+.btn{animation-delay:1.09s}
+@keyframes lostBtn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+.ntc--lost .fin__bar{background:linear-gradient(180deg,rgba(241,244,228,0),#F1F4E4 16px)}
+/* touched, clicked, or passed over with a mouse */
+.is-poked .lost__leaf .leafy{--al:150deg;--ar:-150deg}
+.is-poked .lost__leaf .leafy__body{animation:leafGlad .5s 2 both}
+.is-poked .err4__n{animation:lostHop .7s both}.is-poked .err4__n--0{animation-delay:.07s}.is-poked .err4__n--b{animation-delay:.14s}
+@keyframes lostHop{0%,100%{translate:0 0}34%{translate:0 -7%}68%{translate:0 1.5%}}
+
+@media(max-width:719px) and (max-height:700px){.ntc--service.fin .fin__stage{--s:min(74vw,33svh,240px)}.ntc--lost.fin .fin__stage{--s:min(70vw,34svh,250px)}.svc{margin-top:10px}.svc div{padding:6px 0;font-size:13px}}
+@media(max-width:719px) and (max-height:600px){.ntc--service.fin .fin__stage{--s:min(62vw,30svh,190px)}.ntc--lost.fin .fin__stage{--s:min(60vw,31svh,190px)}.ntc--service .fin__head h1+p{font-size:13px}}
+@media(min-width:720px){.ntc--service.fin .fin__stage{--s:min(42vh,370px)}.ntc--lost.fin .fin__stage{--s:min(42vh,370px)}.ntc--service .fin__in{padding-top:0}}
+/* there is more to read: the scene makes room for it */
+.ntc--service.has-more.fin .fin__stage{--s:min(80vw,33svh,310px)}
+@media(max-width:719px) and (max-height:700px){.ntc--service.has-more.fin .fin__stage{--s:min(70vw,28svh,200px)}}
+@media(max-width:719px) and (max-height:600px){.ntc--service.has-more.fin .fin__stage{--s:min(56vw,21svh,130px)}.ntc--service.has-more .fin__foot{margin-top:2px}.ntc--service.has-more .ntc__info{padding:8px 12px;font-size:12.5px;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.ntc *,.ntc *::after,.ntc *::before{animation:none!important;transition:none!important}}
+
+/* 404.html: the same page without the shop around it */
+.lonely{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.lonely .hdr{position:relative}.lonely .fin{flex:1;min-height:0!important;margin-top:0!important;padding-top:0!important}

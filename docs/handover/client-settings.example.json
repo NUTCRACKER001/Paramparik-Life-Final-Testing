@@ -1,0 +1,20 @@
+{
+  "about": "Business settings for a new client. No passwords or keys belong here. Leave out anything you don't want to change.",
+  "settings": {
+    "business_name": "Example Store",
+    "brand_tagline": "Good things, close to home.",
+    "brand_color": "#1F5FBF",
+    "name_prefix": "",
+    "contact_phone": "020 1234 5678",
+    "contact_email": "hello@example.com",
+    "contact_address": "12 Example Road, Pune 411001",
+    "contact_hours": "Mon–Sat, 9 am – 7 pm",
+    "accepting_orders": false,
+    "pause_message": "We open soon.",
+    "delivery_charge": "50",
+    "delivery_free_above": "1000",
+    "low_stock_threshold": "5",
+    "pay_upi_enabled": true,
+    "pay_later_enabled": true
+  }
+}

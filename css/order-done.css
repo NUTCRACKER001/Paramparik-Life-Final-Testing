@@ -1,0 +1,150 @@
+/* Order confirmed (js/order-done.js). Order tracking is in css/track.css.
+   The finished screen is the normal state. ".is-playing" adds the entrance on top of it, once, with transform and opacity only. */
+body.order-done{background:#F8F6E9;padding-bottom:0}
+body.order-done .fab-wa{display:none}
+.fin{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 22%,#fff 0,#FBFAF0 38%,#F3F6E6 78%,#EEF4E4 100%);overflow:clip}
+.fin__in{flex:1;width:100%;max-width:460px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 18px max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center}
+.fin__brand{height:30px;width:auto;opacity:.92}
+
+.fin__in>*{position:relative;z-index:1}
+
+/* the parcel */
+.fin__in>.fin__stage{z-index:0}
+.fin__stage{--s:min(66vw,33svh,280px);flex:none;width:var(--s);height:calc(var(--s) * .86);margin-top:6px;pointer-events:none}
+.fin__set{position:absolute;left:0;top:-4%;width:var(--s);height:var(--s)}
+.fin__parcel{position:absolute;inset:0;transform-origin:50% 84%}
+.fin__set img,.fin__set svg,.fin__set i{position:absolute;display:block;max-width:none}
+.fin__light{inset:-22%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,253,235,.6) 34%,rgba(255,253,235,0) 66%)}
+.fin__shadow{left:14%;top:74%;width:74%;height:17%;background:radial-gradient(50% 50% at 50% 50%,rgba(38,62,30,.34),rgba(38,62,30,.13) 52%,rgba(38,62,30,0))}
+.fin__glow{border-radius:50%;background:radial-gradient(circle,rgba(116,214,122,.5) 0,rgba(150,226,140,.22) 42%,rgba(150,226,140,0) 70%)}
+.fin__l--lid{opacity:0}
+.fin__leaf{height:auto}
+.fin__leaf--1{transform:rotate(-14deg)}.fin__leaf--2{transform:rotate(16deg)}.fin__leaf--3{transform:rotate(64deg)}
+.fin__spark{height:auto;fill:#E3BE55;opacity:0}
+.fin__spark:nth-of-type(even){fill:#7CC97F}
+
+/* words */
+.fin__head{text-align:center;margin-top:2px}
+.fin__head h1{font-size:clamp(1.55rem,7.2vw,2.05rem);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;color:var(--deep);outline:none}
+.fin__head p{font-size:15px;line-height:1.45;color:#4d5a4b}
+.fin__head h1+p{margin-top:7px;color:#2f3d2f;font-weight:600}
+
+/* details */
+.fin__card{width:100%;margin:16px 0 0;padding:4px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #E8EBDC,0 10px 30px rgba(60,80,40,.08)}
+.fin__row{min-width:0;padding:10px 0}
+.fin__row:nth-child(n+3){border-top:1px solid #EFF1E6}
+.fin__row--wide{grid-column:1/-1}
+.fin__row dt{font-size:12px;font-weight:500;color:#6d766a}
+.fin__row dd{margin:1px 0 0;display:flex;align-items:center;gap:0 8px;min-height:24px;font-size:14.5px;font-weight:600;color:var(--text);overflow-wrap:anywhere}
+.fin__row--wide dd{flex-wrap:wrap}
+.fin__row dd b{min-width:0;font-weight:800;letter-spacing:.01em}
+.fin__row dd small{font-size:12px;font-weight:500;color:var(--muted)}
+.fin__soon{white-space:nowrap;font-size:13.5px;font-weight:500;color:#5f6a5d}
+.fin__row--track{position:relative;isolation:isolate}
+.fin__row--track::before{content:'';position:absolute;inset:4px -8px;z-index:-1;border-radius:12px;background:#E9F6E4;opacity:0}
+.fin__copy{flex:none;width:32px;height:32px;margin:-4px 0 -4px -4px;border-radius:50%;display:grid;place-items:center;color:var(--green);position:relative}
+.fin__copy::after{content:'';position:absolute;inset:-6px}
+.fin__copy:hover{background:var(--soft)}.fin__copy .i{width:16px;height:16px}
+.fin__tag{padding:2px 10px;border-radius:var(--r-pill);font-size:12.5px;font-weight:700}
+.fin__tag--due{background:#FFF3D6;color:#7a5200}.fin__tag--ok{background:#E3F5E5;color:var(--deep)}.fin__tag--bad{background:#FBE9E6;color:#8f2c1f}
+
+@media(max-width:359px){.fin__card{padding:4px 12px;column-gap:10px}.fin__head p{font-size:14px}.fin__row dd{font-size:13.5px;gap:0 4px}.fin__soon{font-size:13px}}
+
+/* what to do next */
+.fin__body{width:100%;margin-top:12px}
+.fin__next{padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px #E8EBDC}
+.fin__next h2{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.fin__next h2 .i{color:#12934a}
+.fin__next>p{margin-top:5px;font-size:13.5px;line-height:1.5;color:#4d5a4b}
+.fin__next .qrbox,.fin__next :is(.tx-fail,.tx-note){margin-top:12px}
+.fin__next .fin__paid{margin-top:12px;padding-top:10px;border-top:1px solid #E8EBDC;font-size:13px}
+.fin__paid a{color:var(--ink-green);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.fin__next .upiid{margin-top:10px}
+.fin__link{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.fin__link span{flex:1;min-width:0;font-size:13px;color:#56604f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fin__link b{flex:none;font-size:13px;color:var(--green)}
+.fin__acts{display:grid;gap:8px;margin-top:12px}
+.fin__foot{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;margin-top:10px}
+.fin__foot button,.fin__foot a{min-height:44px;padding:0 12px;font-size:13.5px;font-weight:600;color:#4d5a4b;text-decoration:underline;text-decoration-color:rgba(77,90,75,.35);text-underline-offset:3px}
+
+/* always within reach of the thumb */
+.fin__bar{position:sticky;bottom:0;z-index:5;padding:12px max(18px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(243,247,232,0),#F1F5E5 16px)}
+.fin__bar>div{max-width:424px;margin:0 auto;display:grid;gap:8px}
+.fin__bar .btn{width:100%;padding-inline:12px}
+.fin__track{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 1.5px rgba(22,138,56,.45)}
+.fin__track:hover{background:var(--soft)}
+
+@media(max-width:719px){
+  body.order-done .hdr,body.order-done .foot,body.order-done .cartbar{display:none}
+  body.order-done .view.is-active{animation:none}
+}
+@media(max-width:719px) and (max-height:700px){
+  .fin__bar>div{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.fin__bar .btn{font-size:14px;line-height:1.15;height:50px;padding-inline:8px;white-space:normal;text-align:center}.fin__bar .btn .i{display:none}
+  .fin__brand{height:24px}.fin__head p{font-size:14px}.fin__card{margin-top:12px}
+}
+@media(min-width:720px){
+  body.order-done .view.is-active{animation:none}
+  .fin{min-height:0;margin-top:-96px;padding:112px 0 24px}
+  body.order-done .foot{margin-top:0}
+  .fin__brand{display:none}
+  .fin__in{max-width:560px;padding-bottom:0}
+  .fin__stage{--s:min(34vh,300px)}
+  .fin__card{padding:6px 22px}.fin__next{padding:18px 22px}
+  .fin__bar{padding:18px 18px 16px}
+  .fin__bar>div{max-width:524px;grid-template-columns:1fr 1fr}
+  .fin__foot{margin-top:8px}
+}
+
+/* ---------- the entrance ---------- */
+.is-playing :is(.fin__stage,.fin__parcel,.fin__l,.fin__leaf){will-change:transform}
+.is-playing .fin__stage{animation:finStage .64s 1.3s cubic-bezier(.45,0,.15,1) both}
+@keyframes finStage{from{transform:translateY(var(--from-y,0)) scale(1.26)}to{transform:none}}
+.is-playing .fin__light{animation:finFade .5s both}
+.is-playing .fin__shadow{animation:finShadow .95s both}
+@keyframes finShadow{0%{opacity:0;transform:scale(.4)}48%{opacity:1;transform:scale(1.03)}66%{opacity:.7;transform:scale(.93)}84%,100%{opacity:1;transform:none}}
+/* lands like a spring, then one small hop as the lid lets go */
+.is-playing .fin__parcel{animation:finParcel 1s both}
+@keyframes finParcel{
+  0%{opacity:0;transform:translateY(34%) scale(.62);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  20%{opacity:1}
+  38%{transform:translateY(-3%) scale(1.035);animation-timing-function:cubic-bezier(.4,0,.5,1)}
+  52%{transform:scale(1.012,.985);animation-timing-function:cubic-bezier(.3,0,.4,1)}
+  70%{transform:translateY(-4.5%) scale(.995,1.012);animation-timing-function:cubic-bezier(.5,0,.7,.6)}
+  86%{transform:scale(1.014,.982);animation-timing-function:ease-out}
+  100%{transform:none}}
+.is-playing .fin__l--lid{animation:finLid .5s .6s both}
+@keyframes finLid{0%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.3,.1,.3,1)}66%{opacity:1;transform:translate(-9%,-62%) rotate(-13deg)}100%{opacity:0;transform:translate(-20%,-58%) rotate(-24deg)}}
+.is-playing .fin__l--lid-off{animation:finLidOff .56s .9s both}
+@keyframes finLidOff{0%{opacity:0;transform:translate(8%,-52%) rotate(12deg) scale(1.04)}30%{opacity:1}72%{transform:translate(0,2%) rotate(-1.5deg);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
+.is-playing .fin__l--tick{transform-origin:50% 60%;animation:finTick .74s .84s both}
+@keyframes finTick{0%{opacity:0;transform:translateY(150%) scale(.62);animation-timing-function:cubic-bezier(.2,.7,.3,1)}16%{opacity:1}58%{transform:translateY(-13%) scale(1.07);animation-timing-function:cubic-bezier(.4,0,.4,1)}80%{transform:translateY(2.5%) scale(.99);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
+.is-playing .fin__glow{animation:finGlow 1.2s .98s both}
+@keyframes finGlow{0%{opacity:0;transform:translateY(40%) scale(.4)}45%{opacity:1;transform:scale(1.22)}100%{opacity:1;transform:none}}
+/* looks out from behind the box, then a small wave */
+.is-playing .fin__l--buddy{transform-origin:40% 96%;animation:finBuddy 1.25s .74s both}
+@keyframes finBuddy{0%{opacity:0;transform:translate(-46%,52%) rotate(-16deg) scale(.82);animation-timing-function:cubic-bezier(.25,.6,.3,1)}8%{opacity:1}42%{transform:translate(3%,-4%) rotate(5deg);animation-timing-function:cubic-bezier(.4,0,.5,1)}56%{transform:rotate(-1deg)}70%{transform:rotate(6deg)}84%{transform:rotate(-2deg)}100%{opacity:1;transform:none}}
+.is-playing .fin__leaf{animation:finLeaf 1.35s 1s cubic-bezier(.12,.7,.25,1) both}
+.is-playing .fin__leaf--1{--x:210%;--y:150%;--a:70deg;--z:-14deg}
+.is-playing .fin__leaf--2{--x:-190%;--y:-60%;--a:-80deg;--z:16deg;animation-delay:1.06s}
+.is-playing .fin__leaf--3{--x:260%;--y:420%;--a:170deg;--z:64deg;animation-delay:.96s}
+@keyframes finLeaf{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(.35)}18%{opacity:1}100%{opacity:1;transform:rotate(var(--z))}}
+.is-playing .fin__spark{animation:finSpark .9s calc(1.04s + var(--k) * 90ms) ease-in-out both}
+@keyframes finSpark{0%{opacity:0;transform:translateY(40%) scale(.2)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-50%) scale(.45)}}
+
+.is-playing :is(.fin__brand,.fin__head>*,.fin__card,.fin__row,.fin__body,.fin__foot,.fin__bar){animation:finUp .5s var(--d,1.7s) cubic-bezier(.2,.7,.2,1) both}
+@keyframes finUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes finFade{from{opacity:0}to{opacity:1}}
+.is-playing .fin__head h1{--d:1.76s}.is-playing .fin__head p{--d:1.84s}.is-playing .fin__head p+p{--d:1.9s}
+.is-playing .fin__card{--d:1.92s}
+.is-playing .fin__row{--d:1.98s}.is-playing .fin__row:nth-child(2){--d:2.05s}.is-playing .fin__row:nth-child(3){--d:2.11s}.is-playing .fin__row:nth-child(4){--d:2.16s}.is-playing .fin__row:nth-child(5){--d:2.21s}
+.is-playing .fin__bar{--d:1.96s}.is-playing .fin__body{--d:2.18s}.is-playing .fin__foot{--d:2.26s}
+.is-playing .fin__row--track::before{animation:finMark 1s 2.25s ease-in-out both}
+@keyframes finMark{0%,100%{opacity:0}35%{opacity:1}}
+
+/* the slider growing into the screen */
+.bloom{position:fixed;inset:0;z-index:130;overflow:hidden;pointer-events:none}
+.bloom i{position:absolute;display:block}
+.bloom__green{background:linear-gradient(180deg,#22a549,var(--green))}
+.bloom__ivory{background:linear-gradient(180deg,#F4F9E9,#FBFAF0);opacity:0}
+.bloom__tick{border-radius:50%;background:var(--leaf);color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 10px 30px rgba(22,138,56,.35)}
+.bloom__tick svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.2;stroke:currentColor}

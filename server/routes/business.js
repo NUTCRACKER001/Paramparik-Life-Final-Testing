@@ -1,0 +1,72 @@
+'use strict';
+/* Business control: settings, branches, maintenance and handover. Mounted inside the admin API, so everyone here is signed in;
+   every route also names the permission it needs. */
+const express = require('express'); const crypto = require('crypto'); const bcrypt = require('bcryptjs'); const { rateLimit } = require('express-rate-limit');
+const D = require('../pg'); const { getSettings, saveSettings } = require('../db'); const S = require('../settings'); const B = require('../branches'); const O = require('../ops'); const L = require('../lib'); const A = require('../auth'); const config = require('../config'); const mailer = require('../mailer'); const { need, can, ROLES } = require('../permissions');
+const r = express.Router(); const wrap = (fn) => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch((e) => (e instanceof B.BranchError || e instanceof O.OpsError ? res.status(e.extra.status || 400).json({ error: e.message, fields: e.extra.fields, needs_reason: e.extra.needs_reason }) : next(e)));
+const slow = (max) => rateLimit({ windowMs: 10 * 60000, max, standardHeaders: true, legacyHeaders: false, message: { error: 'Too many tries. Wait a few minutes.' } });
+const mayEdit = (admin, s) => can(admin, s.edit || s.perm);
+
+/* ---------- settings ---------- */
+const gateOf = (s) => ((s.panel && !s.fields.length) || s.id === 'backup' ? s.perm : 'settings.view'); // an admin may look at ordinary settings; the operating sections need their own permission
+r.get('/settings/sections', wrap(async (req, res) => {
+  const open = S.SECTIONS.filter((s) => can(req.admin, gateOf(s))); if (!open.length) return res.status(403).json({ error: 'You don’t have permission to see settings.', code: 'forbidden' }); res.json({ sections: open.map((s) => ({ id: s.id, title: s.title, about: s.about, panel: s.panel || '', canEdit: mayEdit(req.admin, s) })) });
+}));
+r.get('/settings/section/:id', wrap(async (req, res) => {
+  const s = S.SECTIONS.find((x) => x.id === req.params.id); if (!s) return res.status(404).json({ error: 'Not found.' }); if (!can(req.admin, gateOf(s))) return res.status(403).json({ error: 'You don’t have permission for this.' });
+  const keys = s.fields.map((f) => f.k); const [st, log] = await D.together(() => getSettings(), () => (keys.length ? D.all('SELECT at, by, key, old_value, new_value FROM portal.settings_history WHERE section=? ORDER BY id DESC LIMIT 15', [s.id]) : [])); const last = log[0] ? { at: log[0].at, by: log[0].by } : null; const changes = mayEdit(req.admin, s) ? log : [];
+  const out = { id: s.id, title: s.title, about: s.about, panel: s.panel || '', canEdit: mayEdit(req.admin, s), updated: last, fields: s.fields.map((f) => ({ key: f.k, label: f.l, type: f.t || 'text', hint: f.h || '', max: f.max || 300, required: !!f.need, confirm: !!f.confirm, now: !!f.now, value: st[f.k], default: f.d || '' })), changes: changes.map((c) => ({ at: c.at, by: c.by, label: (S.BY_KEY[c.key] || {}).l || c.key, from: show(c.key, c.old_value), to: show(c.key, c.new_value) })) };
+  if (s.id === 'whatsapp') out.businessWhatsApp = L.businessWhatsApp(st); if (s.panel === 'email' && mayEdit(req.admin, s)) { const m = config.mail(); out.email = { on: mailer.configured(), host: m.host, port: m.port, from: m.from ? m.from.replace(/^(.*<)?(.).*?(@[^>]*)>?$/, (x, n, a, d) => `${(n || '').replace('<', '')}${a}…${d}`).trim() : '', password: m.pass ? 'Saved on the server (never shown)' : 'Not set' }; } // the password itself never leaves the server
+  res.json(out);
+}));
+const show = (k, v) => ((S.BY_KEY[k] || {}).t === 'bool' ? (v ? 'On' : 'Off') : v || '(empty)');
+async function saveFields(req, res, values, only) {
+  const clean = {}; const errors = {};
+  for (const [k, v] of Object.entries(values || {})) { const f = S.BY_KEY[k]; if (!f || (only && f.section !== only)) continue; const s = S.SECTIONS.find((x) => x.id === f.section); if (!mayEdit(req.admin, s)) return res.status(403).json({ error: `You don’t have permission to change ${s.title.toLowerCase()}.`, code: 'forbidden' }); const p = S.parse(f, v); if (p.error) errors[k] = p.error; else clean[k] = p.value; }
+  const next = { ...(await getSettings()), ...clean }; for (const [k, m] of Object.entries(S.checkTogether(next))) if (!only || S.BY_KEY[k].section === only) if (!errors[k] && Object.keys(clean).some((x) => S.BY_KEY[x].section === S.BY_KEY[k].section)) errors[k] = m;
+  if (Object.keys(errors).length) return res.status(400).json({ error: 'Some settings need fixing.', fields: errors }); const changed = await saveSettings(clean, req.admin.name);
+  if (changed.length) await L.audit(req, 'settings_updated', `${only ? S.SECTIONS.find((x) => x.id === only).title + ': ' : ''}${changed.map((k) => S.BY_KEY[k].l).join(', ')}`); res.json({ ok: true, changed: changed.length });
+}
+r.put('/settings/section/:id', wrap(async (req, res) => { const s = S.SECTIONS.find((x) => x.id === req.params.id && x.fields.length); if (!s) return res.status(404).json({ error: 'Not found.' }); if (!mayEdit(req.admin, s)) return res.status(403).json({ error: 'You don’t have permission to change this.', code: 'forbidden' }); return saveFields(req, res, (req.body || {}).values, s.id); }));
+// The whole set at once (used by older screens and scripts).
+r.get('/settings', need('settings.view'), wrap(async (req, res) => { const st = await getSettings(); res.json({ settings: Object.fromEntries(S.FIELDS.map((f) => [f.k, st[f.k]])), businessWhatsApp: L.businessWhatsApp(st) }); }));
+r.put('/settings', wrap(async (req, res) => { if (!can(req.admin, 'settings.edit')) return res.status(403).json({ error: 'You don’t have permission to change settings.', code: 'forbidden' }); return saveFields(req, res, req.body, null); }));
+// Colours and names for the portal itself: every signed-in person needs these.
+r.get('/brand', wrap(async (req, res) => { const st = await getSettings(); res.json({ name: st.business_name, tagline: st.brand_tagline, logo: st.brand_logo, color: st.brand_color, accent: st.brand_accent, prefix: st.name_prefix }); }));
+
+/* ---------- branches ---------- */
+r.get('/branches', need('orders.view'), wrap(async (req, res) => { const on = await B.enabled(); const bs = await B.list(); const manage = can(req.admin, 'branches.manage'); res.json({ enabled: on, main: await B.mainBranch(), canManage: manage, branches: bs.map((b) => (manage ? b : { id: b.id, name: b.name, active: b.active })), drift: manage ? await B.drift() : [], held: (await D.one("SELECT COUNT(*) n FROM portal.order_assignments a JOIN orders o ON o.order_id=a.order_id WHERE a.state='held' AND o.status='new'")).n }); }));
+r.post('/branches', need('branches.manage'), wrap(async (req, res) => { const id = await B.saveBranch(null, req.body || {}); await L.audit(req, 'branch_added', L.clean(req.body.name, 60)); res.status(201).json({ ok: true, id }); }));
+r.put('/branches/:id', need('branches.manage'), wrap(async (req, res) => { await B.saveBranch(Number(req.params.id) || 0, req.body || {}); await L.audit(req, 'branch_updated', L.clean(req.body.name, 60)); res.json({ ok: true }); }));
+r.post('/branches/switch', need('branches.manage'), wrap(async (req, res) => { const b = req.body || {}; if (b.on) await B.switchOn(b.main, req.admin.name); else await B.switchOff(req.admin.name); await L.audit(req, b.on ? 'branches_on' : 'branches_off', ''); res.json({ ok: true }); }));
+r.post('/branches/main', need('branches.manage'), wrap(async (req, res) => { await B.setMain((req.body || {}).id, req.admin.name); await L.audit(req, 'branch_main', String(req.body.id)); res.json({ ok: true }); }));
+r.get('/branches/:id/stock', need('branches.manage'), wrap(async (req, res) => { const st = await getSettings(); res.json({ rows: (await B.stockOf(Number(req.params.id) || 0)).map((x) => ({ ...x, display_name: S.shortName(x.display_name, st.name_prefix) })) }); }));
+r.put('/branches/:id/stock', need('branches.manage'), wrap(async (req, res) => { const b = req.body || {}; const pid = String(b.product_id || ''); const vid = String(b.variant_id || ''); const x = await D.tx(async () => { const y = await B.setStock(Number(req.params.id) || 0, pid, vid, Number(b.qty)); if (y.after !== y.before) await L.logMove(pid, vid, y.after - y.before, 'branch_set', { by: req.admin.name, note: `branch ${req.params.id}` }); return y; }); await L.audit(req, 'branch_stock', `${pid}/${vid} at branch ${req.params.id}: ${b.qty}`); res.json({ ok: true, total: x.after }); }));
+r.get('/orders/:id/branch', need('orders.view'), wrap(async (req, res) => { if (!(await B.enabled())) return res.json({ enabled: false }); await B.assign(req.params.id); res.json({ enabled: true, assignment: await B.assignment(req.params.id), canAssign: can(req.admin, 'orders.assign'), options: await B.options(req.params.id) }); }));
+r.post('/orders/:id/branch', need('orders.assign'), wrap(async (req, res) => {
+  const b = req.body || {}; const a = b.again ? await B.assign(req.params.id, { again: true, by: req.admin.name }) : await B.assignTo(req.params.id, b.branch_id, req.admin, b.reason); if (!a) throw new B.BranchError('Branches are switched off.'); await L.logActivity(req.params.id, 'branch', req.admin, a.state === 'assigned' ? `Sent to ${a.branch_name}. ${a.reason}` : `On hold. ${a.reason}`); await L.audit(req, 'order_branch', `${req.params.id}: ${a.branch_name || 'on hold'}`); res.json({ ok: true, assignment: a });
+}));
+
+/* ---------- security ---------- */
+r.get('/security', need('admins.manage'), wrap(async (req, res) => { const s = await D.all('SELECT a.id, a.name, a.role, COUNT(*) n, MAX(s.last_seen) seen FROM portal.sessions s JOIN portal.admins a ON a.id=s.admin_id WHERE s.expires_at>? GROUP BY 1,2,3 ORDER BY seen DESC', [Date.now()]); res.json({ sessions: s.map((x) => ({ ...x, roleLabel: (ROLES[x.role] || {}).label || x.role })), failed: (await D.one("SELECT COUNT(*) n FROM portal.audit WHERE action='login_failed' AND at>?", [Date.now() - 7 * 86400000])).n, locked: await D.all('SELECT name, locked_until FROM portal.admins WHERE locked_until>?', [Date.now()]) }); }));
+r.post('/security/sign-out-staff', need('admins.manage'), wrap(async (req, res) => { const x = await D.run('DELETE FROM portal.sessions WHERE admin_id<>?', [req.admin.id]); await L.audit(req, 'staff_signed_out', `${x.changes} sign-in(s) ended`); res.json({ ok: true, ended: x.changes }); }));
+
+/* ---------- system, backups, maintenance ---------- */
+r.get('/system', need('system.view'), wrap(async (req, res) => { if (req.admin.role === 'developer') await L.audit(req, 'maintenance_viewed', 'System health'); res.json({ ...(await O.health()), history: await O.history(), grants: can(req.admin, 'ownership.manage') ? await O.grants() : [], developers: can(req.admin, 'ownership.manage') ? await D.all("SELECT id, name, active FROM portal.admins WHERE role='developer' ORDER BY name") : [], canGrant: can(req.admin, 'ownership.manage'), maxHours: O.MAX_HOURS, access: req.admin.role === 'developer' ? req.admin.grant : null }); }));
+r.post('/system/mail-check', need('system.view'), slow(10), wrap(async (req, res) => { const x = await O.checkMail(); await L.audit(req, 'mail_checked', x.ok ? 'worked' : 'failed'); res.json(x); }));
+r.post('/system/history', need('system.view'), wrap(async (req, res) => { await O.addHistory(req.admin.name, (req.body || {}).note); await L.audit(req, 'maintenance_note', ''); res.status(201).json({ ok: true }); }));
+r.post('/maintenance/grants', need('ownership.manage'), wrap(async (req, res) => { const g = await O.grant(req.admin, req.body || {}); await L.audit(req, 'maintenance_granted', `${g.admin_name} until ${new Date(Number(g.expires_at)).toISOString()}: ${L.clean(req.body.reason, 200)}`); res.status(201).json({ ok: true, id: g.id }); }));
+r.delete('/maintenance/grants/:id', need('ownership.manage'), wrap(async (req, res) => { const g = await O.endGrant(req.admin, req.params.id); await L.audit(req, 'maintenance_ended', g.admin_name); res.json({ ok: true }); }));
+r.get('/backups', need('system.view'), wrap(async (req, res) => res.json(await O.backups())));
+
+/* ---------- handover ---------- */
+r.get('/handover', need('ownership.manage'), wrap(async (req, res) => res.json({ ...(await O.handover()), people: await D.all("SELECT id, name, email FROM portal.admins WHERE active=1 AND id<>? AND role<>'developer' ORDER BY name", [req.admin.id]) })));
+r.put('/handover/:id', need('ownership.manage'), wrap(async (req, res) => { const x = await O.setHandover(req.admin, req.params.id, req.body || {}); await L.audit(req, 'handover_updated', `${req.params.id}: ${O.STATUSES[x.from]} → ${O.STATUSES[x.to]}`); res.json({ ok: true }); }));
+// Makes someone else the owner. Needs the current owner's password again, and the new owner must already have signed in once.
+r.post('/ownership/transfer', need('ownership.manage'), slow(6), wrap(async (req, res) => {
+  const b = req.body || {}; const me = await D.one('SELECT id, password_hash FROM portal.admins WHERE id=?', [req.admin.id]); if (!bcrypt.compareSync(String(b.password || ''), me.password_hash)) { await L.audit(req, 'ownership_refused', 'wrong password'); return res.status(400).json({ error: 'That isn’t your password.', fields: { password: 'That isn’t your password.' } }); } const after = { super_admin: 'super_admin', off: 'off' }[b.after]; if (!after) return res.status(400).json({ error: 'Choose what happens to your own account.' });
+  const to = await D.tx(async () => { await D.all("SELECT id FROM portal.admins WHERE role='owner' ORDER BY id FOR UPDATE"); const t = await D.one('SELECT * FROM portal.admins WHERE id=? FOR UPDATE', [Number(b.to) || 0]); if (!t || t.id === me.id || !t.active || t.role === 'developer') throw new O.OpsError('Choose an active staff account.'); if (t.must_change || !t.last_login) throw new O.OpsError(`${t.name} must sign in and choose their own password first, so you know it’s really them.`);
+    await D.run("UPDATE portal.admins SET role='owner', permissions='[]' WHERE id=?", [t.id]); await D.run(`UPDATE portal.admins SET role='super_admin', permissions='[]', active=? WHERE id=?`, [after === 'off' ? 0 : 1, me.id]); await D.run('DELETE FROM portal.sessions WHERE admin_id=?', [me.id]); return t; });
+  await L.audit(req, 'ownership_transferred', `to ${to.name}; ${req.admin.name} is now ${after === 'off' ? 'turned off' : 'a super admin with no extra permissions'}`); A.setSessionCookie(req, res, '', 0); res.json({ ok: true, name: to.name });
+}));
+module.exports = r;

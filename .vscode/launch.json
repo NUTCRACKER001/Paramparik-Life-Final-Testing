@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open Storefront (localhost:4173)",
+            "url": "http://localhost:4173/"
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open Store Admin (localhost:4173/#/admin)",
+            "url": "http://localhost:4173/#/admin"
+        }
+    ]
+}

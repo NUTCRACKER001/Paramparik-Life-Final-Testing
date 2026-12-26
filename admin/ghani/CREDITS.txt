@@ -1,0 +1,21 @@
+PARAMPARIK LIFE SIGN-IN SCENE: CREDITS AND LICENCES
+
+Bullock (body, skeleton and original walk)
+  "Bull" from Farm Animals by vinish.dev, https://vinish.dev/free-3d-models/farm-animals
+  Licence: Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  Changed for this scene: body, neck, hump, dewlap, ears and legs reshaped; new horns, coat colours, halter, bell and beads; walk re-made to follow a circle.
+  This credit must stay with the scene for as long as the bullock is used.
+
+Farmer (body shape, skeleton weights and skin picture)
+  MakeHuman Community base mesh and assets, http://www.makehumancommunity.org
+  Licence: CC0 1.0 (public domain). Clothes, turban, hair, colours and all movement were made for this scene.
+
+Trees, ground, wood, thatch and plaster surfaces, morning sky
+  Poly Haven, https://polyhaven.com
+  Licence: CC0 1.0 (public domain).
+
+three.js (3D library)
+  Copyright three.js authors. MIT licence, see vendor/THREE-LICENSE.txt
+
+Everything else (the ghani, hut, yard, basket, brass vessels, bottle model, camera and story) was made for Paramparik Life.
+The bottle label and logo belong to Paramparik Life.

@@ -1,0 +1,73 @@
+/* Slide-to-confirm control (js/slide.js). Everything that moves uses transform and opacity only. */
+.slide{--slide-h:64px;--slide-pad:6px;--slide-thumb:52px;position:relative;display:flex;flex-direction:column;width:100%;min-width:0}
+.slide__track{position:relative;height:var(--slide-h);border-radius:var(--r-pill);background:linear-gradient(180deg,#1b9a40,var(--green) 55%,#127a31);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 20px rgba(22,138,56,.26);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;isolation:isolate}
+
+/* the part already slid over */
+.slide__clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.slide__fill{position:absolute;top:0;bottom:0;right:calc(100% - var(--slide-thumb) - var(--slide-pad) * 2);width:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.26));will-change:transform}
+
+/* words */
+.slide__label,.slide__busy,.slide__tap{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.25;pointer-events:none}
+.slide__label{padding:0 44px 0 calc(var(--slide-thumb) + 14px)}
+.slide b{font-size:16px;font-weight:700;letter-spacing:-.015em}
+.slide__label small,.slide__tap small{font-size:13px;font-weight:600;opacity:.92;white-space:nowrap}
+.slide__hint{position:absolute;right:16px;top:50%;z-index:1;display:flex;margin-top:-9px;pointer-events:none}
+.slide__hint .i{width:18px;height:18px;margin-left:-10px;stroke-width:2.2;opacity:.35;animation:slideHint 1.8s infinite}
+.slide__hint .i:nth-child(2){animation-delay:.16s}.slide__hint .i:nth-child(3){animation-delay:.32s}
+@keyframes slideHint{0%,60%,100%{opacity:.3}25%{opacity:.95}}
+
+/* thumb */
+.slide__thumb{position:absolute;left:var(--slide-pad);top:var(--slide-pad);z-index:2;width:var(--slide-thumb);height:var(--slide-thumb);border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;
+  box-shadow:0 1px 2px rgba(7,59,27,.18),0 6px 14px rgba(7,59,27,.24);touch-action:none;cursor:grab;will-change:transform}
+.slide__thumb::before{content:'';position:absolute;inset:-6px -14px -6px -6px;border-radius:inherit} /* larger than it looks, for thumbs */
+.slide__thumb:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:50%;box-shadow:0 0 0 3px var(--deep),0 6px 14px rgba(7,59,27,.24)}
+.slide__arrow path{stroke:currentColor;stroke-width:3.2}.slide__arrow{transition:transform .3s var(--ease)}
+.slide__thumb svg:not(.i){position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.is-dragging .slide__thumb{cursor:grabbing}.is-dragging .slide__arrow{transform:translateX(2px) scale(1.06)}
+.is-gliding .slide__thumb,.is-gliding .slide__fill{transition:transform .46s cubic-bezier(.24,1.16,.36,1)}
+.is-gliding .slide__label,.is-gliding .slide__hint{transition:opacity .28s}
+
+/* the other way to confirm */
+.slide__tap{pointer-events:auto;border-radius:inherit;color:#fff;opacity:0;visibility:hidden}
+.slide__tap:focus-visible{outline:3px solid var(--deep);outline-offset:2px;border-radius:var(--r-pill)}
+.slide[data-mode=tap]:is([data-state=idle],[data-state=error]) .slide__tap{opacity:1;visibility:visible}
+.slide[data-mode=tap]:is([data-state=idle],[data-state=error]) :is(.slide__label,.slide__hint,.slide__thumb,.slide__clip){visibility:hidden}
+.slide__alt{align-self:center;min-height:32px;padding:0 14px;margin-top:4px;margin-bottom:-6px;font-size:13px;font-weight:600;color:#566356;text-decoration:underline;text-decoration-color:rgba(86,99,86,.35);text-underline-offset:3px;transition:opacity .2s}
+.slide__alt[disabled]{opacity:0;pointer-events:none}
+
+/* working on it */
+.slide__busy{flex-direction:row;padding:0 calc(var(--slide-thumb) + 14px) 0 22px;opacity:0;transform:translateY(6px);transition:opacity .28s .1s,transform .34s .1s var(--ease)}
+.slide__busy i{display:inline-flex;gap:3px;margin-left:4px;align-self:center;padding-top:6px}
+.slide__busy u{width:4px;height:4px;border-radius:50%;background:currentColor;animation:slideDot 1.1s infinite}
+.slide__busy u:nth-child(2){animation-delay:.14s}.slide__busy u:nth-child(3){animation-delay:.28s}
+@keyframes slideDot{0%,70%,100%{opacity:.35;transform:none}35%{opacity:1;transform:translateY(-3px)}}
+.slide__ring{opacity:0;transition:opacity .22s}
+.slide__ring circle{stroke:var(--green);stroke-width:3.2;stroke-dasharray:70 107;transform-origin:50% 50%}
+.slide:is([data-state=processing],[data-state=success]) :is(.slide__label,.slide__hint){opacity:0;transition:opacity .24s}
+.slide[data-state=processing] .slide__arrow{transform:scale(.66)}
+.slide:is([data-state=processing],[data-state=success]) .slide__thumb{cursor:default}
+.slide[data-state=processing] .slide__busy{opacity:1;transform:none}
+.slide[data-state=processing] .slide__ring{opacity:1}
+.slide[data-state=processing] .slide__ring circle{animation:slideSpin .85s linear infinite}
+.slide:not([data-state=processing]) .slide__busy u,.slide:not([data-state=idle]) .slide__hint .i{animation:none}
+@keyframes slideSpin{to{transform:rotate(360deg)}}
+
+/* it is done: the loader's ring fades, the thumb turns green and the arrow becomes a tick (drawn in js/slide.js) */
+.slide[data-state=success] .slide__thumb{background:var(--leaf);color:#fff;transition:background .22s,color .12s,transform .46s cubic-bezier(.24,1.16,.36,1);box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 6px 16px rgba(7,59,27,.3)}
+
+/* it didn't go through */
+.slide__msg{display:flex;gap:10px;padding:12px 14px;margin-bottom:10px;border-radius:18px;background:#FDF3F1;box-shadow:inset 0 0 0 1px rgba(192,57,43,.2);color:#6b2a20;font-size:13.5px;line-height:1.45;animation:fade .25s}
+.slide__msg .i{color:var(--danger);margin-top:1px}.slide__msg div{display:grid;gap:2px;justify-items:start}.slide__msg b{font-size:14px;color:#8f2c1f}
+.slide__msg button{min-height:32px;text-align:left;font-weight:700;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+
+/* in the desktop column the message floats above the slider, so the slider stays where the hand already is */
+@media(min-width:960px){.co__cta-inline .slide__msg{position:absolute;left:0;right:0;bottom:calc(100% + 10px);z-index:3;margin:0;box-shadow:inset 0 0 0 1px rgba(192,57,43,.2),var(--sh-3)}}
+
+@media(max-width:359px){.slide b{font-size:15px}.slide__hint{display:none}.slide__label{padding-right:14px}}
+@media(prefers-reduced-motion:reduce){
+  .slide *,.slide *::before,.slide *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .slide__hint .i{opacity:.7}
+  .slide[data-state=processing] .slide__ring circle{animation:slideSpin 2.4s linear infinite!important} /* still shows that it is working */
+}
+@media(forced-colors:active){.slide__track,.slide__thumb{border:2px solid ButtonText}}

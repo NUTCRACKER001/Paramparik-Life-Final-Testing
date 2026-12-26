@@ -1,0 +1,36 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.secrets/
+.git
+.vscode
+
+# Local databases, exports, and backups are never deployed.
+data/*.db*
+data/*.sqlite*
+data/*.sqlite3*
+data/*.bak*
+data/*.backup*
+data/*.dump*
+data/*.sql
+data/*.sql.*
+data/*backup*
+
+# The spreadsheet is the editable source; the runtime only needs catalogue.json.
+data/Paramparik_Life_Catalogue.xlsx
+
+# Python and test caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+tests
+test
+tools
+docs

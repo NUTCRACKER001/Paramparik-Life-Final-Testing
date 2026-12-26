@@ -1,0 +1,5 @@
+# Production PostgreSQL driver for Vercel Serverless Functions (Supabase / Neon / Vercel Postgres)
+psycopg[binary]>=3.2,<4
+
+# Order sheet PDFs (pure Python; pulls in Pillow + fontTools wheels)
+fpdf2>=2.8,<3

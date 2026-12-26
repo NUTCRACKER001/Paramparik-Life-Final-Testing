@@ -1,0 +1,34 @@
+# Secrets & environment
+.env*
+!.env.example
+*.pem
+*.key
+.secrets/
+
+# Local databases, SQLite sidecars, exports, and backups
+data/*.db*
+data/*.sqlite*
+data/*.sqlite3*
+data/*.bak*
+data/*.backup*
+data/*.dump*
+data/*.sql
+data/*.sql.*
+data/*backup*
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vercel/
+node_modules/
+dist/

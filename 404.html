@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found — Paramparik Life</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#168A38">
+<script src="/js/theme.js"></script>
+<!-- Shown for any address that doesn't exist, at that address: every link here starts at the root. -->
+<link rel="icon" href="/assets/brand/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/order-done.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/notice.css">
+<link rel="stylesheet" href="/css/theme.css">
+</head>
+<body class="is-lost lonely">
+<header class="hdr">
+  <div class="hdr__bar">
+    <a class="brand" href="/" aria-label="Paramparik Life home">
+      <img src="/assets/brand/logo.png" alt="Paramparik Life — live the healthy way" width="700" height="288">
+      <span class="brand__tag">Live the Healthy Way.</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/#products">Shop</a>
+      <a href="/#about">About Us</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="hdr__actions"></div>
+  </div>
+</header>
+<main id="page" style="display:contents">
+  <noscript><div class="wrap" style="padding-block:48px"><h1>Looks like this page wandered off!</h1><p>The page you’re looking for doesn’t exist or may have moved.</p><p><a href="/">Back to Home</a> · <a href="/#products">Explore Our Products</a></p></div></noscript>
+</main>
+<script src="/js/oil.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/order-done.js"></script>
+<script src="/js/motion.js"></script>
+<script src="/js/notice.js"></script>
+<script>
+  (function (PL) {
+    const page = document.getElementById('page'); const lost = PL.notice.NotFoundExperience;
+    page.innerHTML = lost.html({ home: '/', shop: '/#products' });
+    lost.start(page); PL.notice.play(page);
+  })(window.PL);
+</script>
+</body>
+</html>
