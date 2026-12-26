@@ -230,7 +230,8 @@
     return C.products.map((p) => {
       const name = p.displayName.toLowerCase();
       const hindi = (p.hindiName || '').toLowerCase();
-      const hay = `${name} ${hindi} ${p.category.toLowerCase()} ${p.variants.map((v) => v.label.toLowerCase()).join(' ')}`;
+      const desc = (p.description || '').toLowerCase();
+      const hay = `${name} ${hindi} ${desc} ${p.category.toLowerCase()} ${p.variants.map((v) => v.label.toLowerCase()).join(' ')}`;
       if (!toks.every((t) => hay.includes(t))) return null;
       let score = 0;
       toks.forEach((t) => {

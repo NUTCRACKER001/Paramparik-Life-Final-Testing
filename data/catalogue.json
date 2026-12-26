@@ -1,1069 +1,1091 @@
 {
- "categories": [
-  {
-   "id": "a2-desi-ghee",
-   "name": "A2 Desi Ghee",
-   "count": 1
-  },
-  {
-   "id": "body-skin-care",
-   "name": "Body & Skin Care",
-   "count": 1
-  },
-  {
-   "id": "cold-pressed-edible-oil",
-   "name": "Cold Pressed Edible Oil",
-   "count": 7
-  },
-  {
-   "id": "cold-pressed-essential-oil",
-   "name": "Cold Pressed Essential Oil",
-   "count": 5
-  },
-  {
-   "id": "essential-oils",
-   "name": "Essential Oils",
-   "count": 19
-  },
-  {
-   "id": "flour",
-   "name": "Flour",
-   "count": 1
-  },
-  {
-   "id": "grains-pulses-and-cereals",
-   "name": "Grains, Pulses and Cereals",
-   "count": 1
-  },
-  {
-   "id": "hair-care",
-   "name": "Hair Care",
-   "count": 3
-  },
-  {
-   "id": "natural-sweetener",
-   "name": "Natural Sweetener",
-   "count": 1
-  }
- ],
- "products": [
-  {
-   "id": "paramparik-life-a2-desi-cow-ghee",
-   "name": "Paramparik Life A2 Desi Cow Ghee",
-   "displayName": "A2 Desi Cow Ghee",
-   "brand": "Paramparik Life",
-   "category": "A2 Desi Ghee",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
+  "categories": [
     {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 420,
-     "price": 300,
-     "available": true
+      "id": "edible-oils",
+      "name": "Edible & Cooking Oils",
+      "sortOrder": 1,
+      "icon": "bottle",
+      "image": "assets/products/mustard-oil.jpg"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 795,
-     "price": 700,
-     "available": true
+      "id": "essential-oils",
+      "name": "Essential Oils",
+      "sortOrder": 2,
+      "icon": "dropper",
+      "image": "assets/products/lavender-oil.jpg"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 1785,
-     "price": 1290,
-     "available": true
-    }
-   ],
-   "categoryId": "a2-desi-ghee"
-  },
-  {
-   "id": "paramparik-life-massage-oil",
-   "name": "Paramparik Life Massage Oil",
-   "displayName": "Massage Oil",
-   "brand": "Paramparik Life",
-   "category": "Body & Skin Care",
-   "image": "assets/products/massage-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "100-ml",
-     "label": "100 ml",
-     "mrp": 190,
-     "price": 150,
-     "available": true
+      "id": "hair-massage-oils",
+      "name": "Hair & Massage Oils",
+      "sortOrder": 3,
+      "icon": "hair",
+      "image": "assets/products/massage-oil.jpg"
     },
     {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 350,
-     "price": 290,
-     "available": true
+      "id": "utility-pantry",
+      "name": "Utility Oils & Pantry",
+      "sortOrder": 4,
+      "icon": "jar",
+      "image": "assets/products/almond-oil.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "paramparik-life-a2-desi-cow-ghee",
+      "name": "Paramparik Life A2 Desi Cow Ghee",
+      "displayName": "A2 Desi Cow Ghee",
+      "brand": "Paramparik Life",
+      "category": "Utility Oils & Pantry",
+      "image": null,
+      "description": "Authentic Bilona-churned A2 Desi Cow Ghee (Shuddh Desi Ghee). Rich granular texture and golden aroma for rotis, dals, sweets, and daily Ayurvedic nutrition.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 420,
+          "price": 300,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 795,
+          "price": 700,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 1785,
+          "price": 1290,
+          "available": true
+        }
+      ],
+      "categoryId": "utility-pantry",
+      "hindiName": "A2 Desi Cow Ghee (Bilona Shuddh Ghee)"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 850,
-     "price": 700,
-     "available": true
-    }
-   ],
-   "categoryId": "body-skin-care"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-yellow-mustard-oil",
-   "name": "Paramparik Life Cold Pressed Yellow Mustard Oil",
-   "displayName": "Cold Pressed Yellow Mustard Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Edible Oil",
-   "image": "assets/products/mustard-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 125,
-     "price": 120,
-     "available": true
+      "id": "paramparik-life-massage-oil",
+      "name": "Paramparik Life Massage Oil",
+      "displayName": "Massage Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/massage-oil.jpg",
+      "description": "Nourishing Ayurvedic Body Massage Oil (Malish ka Tel). Absorbs smoothly to relax tired muscles, hydrate dry skin, and support daily abhyanga massage.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "100-ml",
+          "label": "100 ml",
+          "mrp": 190,
+          "price": 150,
+          "available": true
+        },
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 350,
+          "price": 290,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 850,
+          "price": 700,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Malish ka Tel (Body Massage Oil)"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 250,
-     "price": 240,
-     "available": true
+      "id": "paramparik-life-cold-pressed-yellow-mustard-oil",
+      "name": "Paramparik Life Cold Pressed Yellow Mustard Oil",
+      "displayName": "Cold Pressed Yellow Mustard Oil",
+      "brand": "Paramparik Life",
+      "category": "Edible & Cooking Oils",
+      "image": "assets/products/mustard-oil.jpg",
+      "description": "Wood-pressed (kacchi ghani) Yellow Mustard Oil, known in Hindi as Peeli Sarson ka Tel. Rich in natural pungency and antioxidants, ideal for everyday Indian cooking, tadka, and pickles.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 125,
+          "price": 120,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 250,
+          "price": 240,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 480,
+          "price": 460,
+          "available": true
+        },
+        {
+          "id": "5-l",
+          "label": "5 L",
+          "mrp": 2350,
+          "price": 2150,
+          "available": true
+        }
+      ],
+      "categoryId": "edible-oils",
+      "hindiName": "Peeli Sarson ka Tel (Sarson Oil)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 480,
-     "price": 460,
-     "available": true
+      "id": "paramparik-life-cold-pressed-white-sesame-oil",
+      "name": "Paramparik Life Cold Pressed White Sesame Oil",
+      "displayName": "Cold Pressed White Sesame Oil",
+      "brand": "Paramparik Life",
+      "category": "Edible & Cooking Oils",
+      "image": "assets/products/sesame-oil.jpg",
+      "description": "Pure cold-pressed White Sesame Oil (Safed Til ka Tel). Light, nutty, and rich in calcium and healthy fats—great for cooking, tempering, and traditional oil pulling.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 145,
+          "price": 140,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 325,
+          "price": 305,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 625,
+          "price": 540,
+          "available": true
+        },
+        {
+          "id": "5-l",
+          "label": "5 L",
+          "mrp": 3075,
+          "price": 2550,
+          "available": true
+        }
+      ],
+      "categoryId": "edible-oils",
+      "hindiName": "Safed Til ka Tel (Til Oil)"
     },
     {
-     "id": "5-l",
-     "label": "5 L",
-     "mrp": 2350,
-     "price": 2150,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-edible-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-white-sesame-oil",
-   "name": "Paramparik Life Cold Pressed White Sesame Oil",
-   "displayName": "Cold Pressed White Sesame Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Edible Oil",
-   "image": "assets/products/sesame-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 145,
-     "price": 140,
-     "available": true
+      "id": "paramparik-life-cold-pressed-sunflower-oil",
+      "name": "Paramparik Life Cold Pressed Sunflower Oil",
+      "displayName": "Cold Pressed Sunflower Oil",
+      "brand": "Paramparik Life",
+      "category": "Edible & Cooking Oils",
+      "image": "assets/products/sunflower-oil.jpg",
+      "description": "Unrefined cold-pressed Sunflower Oil (Surajmukhi ka Tel). Mild flavour with high vitamin E, suited for light everyday frying, roasting, and daily cooking.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 250,
+          "price": 240,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 520,
+          "price": 430,
+          "available": true
+        },
+        {
+          "id": "5-l",
+          "label": "5 L",
+          "mrp": 2350,
+          "price": 2000,
+          "available": true
+        }
+      ],
+      "categoryId": "edible-oils",
+      "hindiName": "Surajmukhi ka Tel (Sunflower Oil)"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 325,
-     "price": 305,
-     "available": true
+      "id": "paramparik-life-cold-pressed-safflower-oil",
+      "name": "Paramparik Life Cold Pressed Safflower Oil",
+      "displayName": "Cold Pressed Safflower Oil",
+      "brand": "Paramparik Life",
+      "category": "Edible & Cooking Oils",
+      "image": "assets/products/safflower-oil.jpg",
+      "description": "Cold-pressed Safflower Oil, traditionally called Kardi ka Tel or Kusum ka Tel. Heart-friendly, light on the stomach, and neutral in taste for daily Indian meals.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 265,
+          "price": 250,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 510,
+          "price": 460,
+          "available": true
+        },
+        {
+          "id": "5-l",
+          "label": "5 L",
+          "mrp": 2500,
+          "price": 2200,
+          "available": true
+        }
+      ],
+      "categoryId": "edible-oils",
+      "hindiName": "Kusum ka Tel / Kardi Oil (Kardi ka Tel)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 625,
-     "price": 540,
-     "available": true
+      "id": "paramparik-life-cold-pressed-groundnut-oil",
+      "name": "Paramparik Life Cold Pressed Groundnut Oil",
+      "displayName": "Cold Pressed Groundnut Oil",
+      "brand": "Paramparik Life",
+      "category": "Edible & Cooking Oils",
+      "image": "assets/products/groundnut-oil.jpg",
+      "description": "Pure wood-pressed Groundnut Oil (Moongphali ka Tel / Singdana Tel). Naturally aromatic with a high smoke point, perfect for deep frying, sabzis, and roasting.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 285,
+          "price": 285,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 410,
+          "price": 360,
+          "available": true
+        },
+        {
+          "id": "5-l",
+          "label": "5 L",
+          "mrp": 1950,
+          "price": 1600,
+          "available": true
+        }
+      ],
+      "categoryId": "edible-oils",
+      "hindiName": "Moongphali ka Tel (Singdana Tel)"
     },
     {
-     "id": "5-l",
-     "label": "5 L",
-     "mrp": 3075,
-     "price": 2550,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-edible-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-sunflower-oil",
-   "name": "Paramparik Life Cold Pressed Sunflower Oil",
-   "displayName": "Cold Pressed Sunflower Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Edible Oil",
-   "image": "assets/products/sunflower-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 250,
-     "price": 240,
-     "available": true
+      "id": "paramparik-life-cold-pressed-flaxseed-oil",
+      "name": "Paramparik Life Cold Pressed Flaxseed Oil",
+      "displayName": "Cold Pressed Flaxseed Oil",
+      "brand": "Paramparik Life",
+      "category": "Edible & Cooking Oils",
+      "image": "assets/products/flaxseed-oil.jpg",
+      "description": "Cold-pressed Flaxseed Oil (Alsi ka Tel / Tisi ka Tel). Rich plant-based source of Omega-3 fatty acids; best drizzled over salads, rotis, or smoothies without heating.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 155,
+          "price": 150,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 340,
+          "price": 320,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 660,
+          "price": 630,
+          "available": true
+        },
+        {
+          "id": "5-l",
+          "label": "5 L",
+          "mrp": 3250,
+          "price": 3000,
+          "available": true
+        }
+      ],
+      "categoryId": "edible-oils",
+      "hindiName": "Alsi ka Tel (Tisi ka Tel)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 520,
-     "price": 430,
-     "available": true
+      "id": "paramparik-life-cold-pressed-coconut-oil",
+      "name": "Paramparik Life Cold Pressed Coconut Oil",
+      "displayName": "Cold Pressed Coconut Oil",
+      "brand": "Paramparik Life",
+      "category": "Edible & Cooking Oils",
+      "image": "assets/products/coconut-oil.jpg",
+      "description": "Virgin cold-pressed Coconut Oil (Nariyal ka Tel). Fresh tropical aroma and naturally rich in MCTs—versatile for cooking, skin nourishment, and hair care.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 216,
+          "price": 160,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 490,
+          "price": 360,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 860,
+          "price": 660,
+          "available": true
+        },
+        {
+          "id": "5-l",
+          "label": "5 L",
+          "mrp": 4200,
+          "price": 3200,
+          "available": true
+        }
+      ],
+      "categoryId": "edible-oils",
+      "hindiName": "Nariyal ka Tel (Khopra Tel)"
     },
     {
-     "id": "5-l",
-     "label": "5 L",
-     "mrp": 2350,
-     "price": 2000,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-edible-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-safflower-oil",
-   "name": "Paramparik Life Cold Pressed Safflower Oil",
-   "displayName": "Cold Pressed Safflower Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Edible Oil",
-   "image": "assets/products/safflower-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 265,
-     "price": 250,
-     "available": true
+      "id": "paramparik-life-karanja-oil",
+      "name": "Paramparik Life Karanja Oil",
+      "displayName": "Karanja Oil",
+      "brand": "Paramparik Life",
+      "category": "Utility Oils & Pantry",
+      "image": "assets/products/karanja-oil.jpg",
+      "description": "Pure cold-pressed Karanja Oil (Karanja ka Tel). Traditional utility and skin-care oil prized for soothing skin irritation, pet care, and natural gardening.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "standard",
+          "label": "Standard pack",
+          "mrp": 130,
+          "price": 130,
+          "available": true
+        }
+      ],
+      "categoryId": "utility-pantry",
+      "hindiName": "Karanja ka Tel (Karanj Oil)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 510,
-     "price": 460,
-     "available": true
+      "id": "paramparik-life-cold-pressed-kalonji-oil",
+      "name": "Paramparik Life Cold Pressed Kalonji Oil",
+      "displayName": "Cold Pressed Kalonji Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/kalonji-oil.jpg",
+      "description": "Cold-pressed Black Seed Oil (Kalonji ka Tel). Time-tested herbal oil known for strengthening hair roots, scalp nourishment, and overall wellness.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "mrp": 180,
+          "price": 175,
+          "available": true
+        },
+        {
+          "id": "100-ml",
+          "label": "100 ml",
+          "mrp": 300,
+          "price": 280,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Kalonji ka Tel (Kala Jeera / Black Seed Oil)"
     },
     {
-     "id": "5-l",
-     "label": "5 L",
-     "mrp": 2500,
-     "price": 2200,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-edible-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-groundnut-oil",
-   "name": "Paramparik Life Cold Pressed Groundnut Oil",
-   "displayName": "Cold Pressed Groundnut Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Edible Oil",
-   "image": "assets/products/groundnut-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 285,
-     "price": 285,
-     "available": true
+      "id": "paramparik-life-cold-pressed-castor-oil",
+      "name": "Paramparik Life Cold Pressed Castor Oil",
+      "displayName": "Cold Pressed Castor Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/castor-oil.jpg",
+      "description": "Thick cold-pressed Castor Oil (Arandi ka Tel / Erand Tel). Deeply conditioning for hair roots, eyebrows, eyelashes, and dry skin.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "mrp": 80,
+          "price": 65,
+          "available": true
+        },
+        {
+          "id": "100-ml",
+          "label": "100 ml",
+          "mrp": 125,
+          "price": 100,
+          "available": true
+        },
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 180,
+          "price": 160,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 400,
+          "price": 350,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 800,
+          "price": 700,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Arandi ka Tel (Erand Tel)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 410,
-     "price": 360,
-     "available": true
+      "id": "paramparik-life-cold-pressed-almond-oil",
+      "name": "Paramparik Life Cold Pressed Almond Oil",
+      "displayName": "Cold Pressed Almond Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/almond-oil.jpg",
+      "description": "Pure cold-pressed Sweet Almond Oil (Badam Rogan / Badam ka Tel). Rich in vitamin E for glowing skin, baby massage, and soft, shiny hair.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "mrp": 200,
+          "price": 180,
+          "available": true
+        },
+        {
+          "id": "100-ml",
+          "label": "100 ml",
+          "mrp": 390,
+          "price": 320,
+          "available": true
+        },
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 755,
+          "price": 600,
+          "available": true
+        },
+        {
+          "id": "500-ml",
+          "label": "500 ml",
+          "mrp": 1850,
+          "price": 1400,
+          "available": true
+        },
+        {
+          "id": "1-l",
+          "label": "1 L",
+          "mrp": 3600,
+          "price": 2800,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Badam Rogan (Badam ka Tel)"
     },
     {
-     "id": "5-l",
-     "label": "5 L",
-     "mrp": 1950,
-     "price": 1600,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-edible-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-flaxseed-oil",
-   "name": "Paramparik Life Cold Pressed Flaxseed Oil",
-   "displayName": "Cold Pressed Flaxseed Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Edible Oil",
-   "image": "assets/products/flaxseed-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 155,
-     "price": 150,
-     "available": true
+      "id": "paramparik-life-neem-oil",
+      "name": "Paramparik Life Neem Oil",
+      "displayName": "Neem Oil",
+      "brand": "Paramparik Life",
+      "category": "Utility Oils & Pantry",
+      "image": null,
+      "description": "Cold-pressed Neem Oil (Neem ka Tel). Multi-purpose utility oil widely used for plant & garden protection, scalp care, and traditional skin remedies.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "50-ml",
+          "label": "50 ml",
+          "mrp": 80,
+          "price": 65,
+          "available": true
+        },
+        {
+          "id": "100-ml",
+          "label": "100 ml",
+          "mrp": 120,
+          "price": 100,
+          "available": true
+        }
+      ],
+      "categoryId": "utility-pantry",
+      "hindiName": "Neem ka Tel (Nimboli Oil)"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 340,
-     "price": 320,
-     "available": true
+      "id": "paramparik-life-ginger-root-essential-oil",
+      "name": "Paramparik Life Ginger Root Essential Oil",
+      "displayName": "Ginger Root Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": null,
+      "description": "Steam-distilled Ginger Root Essential Oil (Adrak ka Tel). Warm, spicy aroma used in aromatherapy, steam inhalation, and diluted muscle rubs.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 420,
+          "price": 320,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Adrak ka Tel (Sonth Oil)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 660,
-     "price": 630,
-     "available": true
+      "id": "paramparik-life-wintergreen-oil",
+      "name": "Paramparik Life Wintergreen Oil",
+      "displayName": "Wintergreen Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": null,
+      "description": "Pure Wintergreen Essential Oil (Gandhpura ka Tel). Cooling, minty oil widely used diluted in carrier oils for joint, back, and sore muscle massage.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 220,
+          "price": 220,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Gandhpura ka Tel (Wintergreen)"
     },
     {
-     "id": "5-l",
-     "label": "5 L",
-     "mrp": 3250,
-     "price": 3000,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-edible-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-coconut-oil",
-   "name": "Paramparik Life Cold Pressed Coconut Oil",
-   "displayName": "Cold Pressed Coconut Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Edible Oil",
-   "image": "assets/products/coconut-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 216,
-     "price": 160,
-     "available": true
+      "id": "paramparik-life-tea-tree-essential-oil",
+      "name": "Paramparik Life Tea Tree Essential Oil",
+      "displayName": "Tea Tree Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": null,
+      "description": "Pure Tea Tree Essential Oil (Tea Tree ka Tel). Naturally cleansing and clarifying—ideal for spot skin care, scalp care, and home diffusing when diluted.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 220,
+          "price": 195,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Tea Tree ka Tel (Chai Patti Arq)"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 490,
-     "price": 360,
-     "available": true
+      "id": "paramparik-life-peppermint-essential-oil",
+      "name": "Paramparik Life Peppermint Essential Oil",
+      "displayName": "Peppermint Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/peppermint-oil.jpg",
+      "description": "Cooling Peppermint Essential Oil (Pudina ka Tel). Refreshing mint aroma great for headache relief rubs (diluted), steam, and invigorating room diffusion.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 370,
+          "price": 330,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Pudina ka Tel (Peppermint / Mentha)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 860,
-     "price": 660,
-     "available": true
+      "id": "paramparik-life-orange-oil",
+      "name": "Paramparik Life Orange Oil",
+      "displayName": "Orange Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/orange-oil.jpg",
+      "description": "Sweet Orange Essential Oil (Santra ka Tel / Narangi Tel). Bright, uplifting citrus aroma for diffusers, DIY skincare blends, and natural home freshening.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 220,
+          "price": 220,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Santra ka Tel (Narangi Oil)"
     },
     {
-     "id": "5-l",
-     "label": "5 L",
-     "mrp": 4200,
-     "price": 3200,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-edible-oil"
-  },
-  {
-   "id": "paramparik-life-karanja-oil",
-   "name": "Paramparik Life Karanja Oil",
-   "displayName": "Karanja Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Essential Oil",
-   "image": "assets/products/karanja-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "standard",
-     "label": "Standard pack",
-     "mrp": 130,
-     "price": 130,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-essential-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-kalonji-oil",
-   "name": "Paramparik Life Cold Pressed Kalonji Oil",
-   "displayName": "Cold Pressed Kalonji Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Essential Oil",
-   "image": "assets/products/kalonji-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "50-ml",
-     "label": "50 ml",
-     "mrp": 180,
-     "price": 175,
-     "available": true
+      "id": "paramparik-life-mahua-oil",
+      "name": "Paramparik Life Mahua Oil",
+      "displayName": "Mahua Oil",
+      "brand": "Paramparik Life",
+      "category": "Utility Oils & Pantry",
+      "image": "assets/products/mahua-oil.jpg",
+      "description": "Traditional cold-pressed Mahua Oil (Mahua ka Tel). Heritage forest-seed utility oil used for soothing joint/skin rubs, diya lighting, and rural craft care.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 200,
+          "price": 200,
+          "available": true
+        }
+      ],
+      "categoryId": "utility-pantry",
+      "hindiName": "Mahua ka Tel (Madhuca Oil)"
     },
     {
-     "id": "100-ml",
-     "label": "100 ml",
-     "mrp": 300,
-     "price": 280,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-essential-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-castor-oil",
-   "name": "Paramparik Life Cold Pressed Castor Oil",
-   "displayName": "Cold Pressed Castor Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Essential Oil",
-   "image": "assets/products/castor-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "50-ml",
-     "label": "50 ml",
-     "mrp": 80,
-     "price": 65,
-     "available": true
+      "id": "paramparik-life-lemongrass-essential-oil",
+      "name": "Paramparik Life Lemongrass Essential Oil",
+      "displayName": "Lemongrass Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/lemongrass-oil.jpg",
+      "description": "Fresh Lemongrass Essential Oil (Nimbu Ghas ka Tel). Crisp citrus-herbal scent ideal for diffusers, relaxing baths, and natural insect-repellent blends.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 200,
+          "price": 175,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Cymbopogon / Nimbu Ghas ka Tel (Lemongrass)"
     },
     {
-     "id": "100-ml",
-     "label": "100 ml",
-     "mrp": 125,
-     "price": 100,
-     "available": true
+      "id": "paramparik-life-lemon-essential-oil",
+      "name": "Paramparik Life Lemon Essential Oil",
+      "displayName": "Lemon Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/lemon-oil.jpg",
+      "description": "Pure Lemon Essential Oil (Nimbu ka Tel). Zesty, purifying citrus oil for aromatherapy, refreshing room sprays, and diluted skincare.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 220,
+          "price": 195,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Nimbu ka Tel (Lemon Oil)"
     },
     {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 180,
-     "price": 160,
-     "available": true
+      "id": "paramparik-life-lavender-essential-oil",
+      "name": "Paramparik Life Lavender Essential Oil",
+      "displayName": "Lavender Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/lavender-oil.jpg",
+      "description": "Soothing Lavender Essential Oil (Lavender ka Tel). Calming floral aroma for restful sleep, pillow mists, stress-relief diffusing, and gentle skin blends.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 225,
+          "price": 200,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Lavender ka Tel (Sugandhit Phool Oil)"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 400,
-     "price": 350,
-     "available": true
+      "id": "paramparik-life-holy-basil-essential-oil",
+      "name": "Paramparik Life Holy Basil Essential Oil",
+      "displayName": "Holy Basil Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/holy-basil-oil.jpg",
+      "description": "Pure Holy Basil Essential Oil (Tulsi ka Tel). Traditional Ayurvedic herbal essence prized for steam inhalation, immunity rituals, and purifying aromatherapy.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 390,
+          "price": 355,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Tulsi ka Tel (Holy Basil Oil)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 800,
-     "price": 700,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-essential-oil"
-  },
-  {
-   "id": "paramparik-life-cold-pressed-almond-oil",
-   "name": "Paramparik Life Cold Pressed Almond Oil",
-   "displayName": "Cold Pressed Almond Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Essential Oil",
-   "image": "assets/products/almond-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "50-ml",
-     "label": "50 ml",
-     "mrp": 200,
-     "price": 180,
-     "available": true
+      "id": "paramparik-life-hibiscus-oil",
+      "name": "Paramparik Life Hibiscus Oil",
+      "displayName": "Hibiscus Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/hibiscus-oil.jpg",
+      "description": "Herbal Hibiscus Oil (Gudhal ka Tel / Jaswand Tel). Infused with hibiscus blossoms to condition dry strands, reduce breakage, and support natural hair shine.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 325,
+          "price": 325,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Gudhal ka Tel (Jaswand Hair Oil)"
     },
     {
-     "id": "100-ml",
-     "label": "100 ml",
-     "mrp": 390,
-     "price": 320,
-     "available": true
+      "id": "paramparik-life-frankincense-oil",
+      "name": "Paramparik Life Frankincense Oil",
+      "displayName": "Frankincense Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/frankincense-oil.jpg",
+      "description": "Sacred Frankincense Essential Oil (Loban ka Tel / Kunduru Oil). Grounding, woody resinous aroma for meditation, yoga, and rejuvenating facial oil blends.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 245,
+          "price": 225,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Loban / Kunduru ka Tel (Frankincense)"
     },
     {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 755,
-     "price": 600,
-     "available": true
+      "id": "paramparik-life-fenugreek-oil",
+      "name": "Paramparik Life Fenugreek Oil",
+      "displayName": "Fenugreek Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/fenugreek-oil.jpg",
+      "description": "Cold-infused Fenugreek Oil (Methi ka Tel). Rich in natural proteins and nicotinic acid to nourish the scalp, calm dandruff, and thicken hair.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 835,
+          "price": 750,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Methi ka Tel (Methi Dana Oil)"
     },
     {
-     "id": "500-ml",
-     "label": "500 ml",
-     "mrp": 1850,
-     "price": 1400,
-     "available": true
+      "id": "paramparik-life-eucalyptus-essential-oil",
+      "name": "Paramparik Life Eucalyptus Essential Oil",
+      "displayName": "Eucalyptus Essential Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/eucalyptus-oil.jpg",
+      "description": "Pure Eucalyptus Essential Oil (Nilgiri ka Tel). Crisp, camphor-like scent ideal for steam inhalation, chest rubs (diluted), and clearing stuffy spaces.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 600,
+          "price": 550,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Nilgiri ka Tel (Eucalyptus)"
     },
     {
-     "id": "1-l",
-     "label": "1 L",
-     "mrp": 3600,
-     "price": 2800,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-essential-oil"
-  },
-  {
-   "id": "paramparik-life-neem-oil",
-   "name": "Paramparik Life Neem Oil",
-   "displayName": "Neem Oil",
-   "brand": "Paramparik Life",
-   "category": "Cold Pressed Essential Oil",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "50-ml",
-     "label": "50 ml",
-     "mrp": 80,
-     "price": 65,
-     "available": true
+      "id": "paramparik-life-clove-oil",
+      "name": "Paramparik Life Clove Oil",
+      "displayName": "Clove Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/clove-oil.jpg",
+      "description": "Pure Clove Bud Essential Oil (Laung ka Tel). Warm, potent oil traditionally used for toothache care (diluted), warming massage blends, and winter aromatherapy.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 249,
+          "price": 200,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Laung ka Tel (Clove Oil)"
     },
     {
-     "id": "100-ml",
-     "label": "100 ml",
-     "mrp": 120,
-     "price": 100,
-     "available": true
-    }
-   ],
-   "categoryId": "cold-pressed-essential-oil"
-  },
-  {
-   "id": "paramparik-life-ginger-root-essential-oil",
-   "name": "Paramparik Life Ginger Root Essential Oil",
-   "displayName": "Ginger Root Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 420,
-     "price": 320,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-wintergreen-oil",
-   "name": "Paramparik Life Wintergreen Oil",
-   "displayName": "Wintergreen Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 220,
-     "price": 220,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-tea-tree-essential-oil",
-   "name": "Paramparik Life Tea Tree Essential Oil",
-   "displayName": "Tea Tree Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 220,
-     "price": 195,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-peppermint-essential-oil",
-   "name": "Paramparik Life Peppermint Essential Oil",
-   "displayName": "Peppermint Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/peppermint-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 370,
-     "price": 330,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-orange-oil",
-   "name": "Paramparik Life Orange Oil",
-   "displayName": "Orange Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/orange-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 220,
-     "price": 220,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-mahua-oil",
-   "name": "Paramparik Life Mahua Oil",
-   "displayName": "Mahua Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/mahua-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 200,
-     "price": 200,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-lemongrass-essential-oil",
-   "name": "Paramparik Life Lemongrass Essential Oil",
-   "displayName": "Lemongrass Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/lemongrass-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 200,
-     "price": 175,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-lemon-essential-oil",
-   "name": "Paramparik Life Lemon Essential Oil",
-   "displayName": "Lemon Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/lemon-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 220,
-     "price": 195,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-lavender-essential-oil",
-   "name": "Paramparik Life Lavender Essential Oil",
-   "displayName": "Lavender Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/lavender-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 225,
-     "price": 200,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-holy-basil-essential-oil",
-   "name": "Paramparik Life Holy Basil Essential Oil",
-   "displayName": "Holy Basil Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/holy-basil-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 390,
-     "price": 355,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-hibiscus-oil",
-   "name": "Paramparik Life Hibiscus Oil",
-   "displayName": "Hibiscus Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/hibiscus-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 325,
-     "price": 325,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-frankincense-oil",
-   "name": "Paramparik Life Frankincense Oil",
-   "displayName": "Frankincense Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/frankincense-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 245,
-     "price": 225,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-fenugreek-oil",
-   "name": "Paramparik Life Fenugreek Oil",
-   "displayName": "Fenugreek Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/fenugreek-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 835,
-     "price": 750,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-eucalyptus-essential-oil",
-   "name": "Paramparik Life Eucalyptus Essential Oil",
-   "displayName": "Eucalyptus Essential Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/eucalyptus-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 600,
-     "price": 550,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-clove-oil",
-   "name": "Paramparik Life Clove Oil",
-   "displayName": "Clove Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/clove-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 249,
-     "price": 200,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-avocado-oil",
-   "name": "Paramparik Life Avocado Oil",
-   "displayName": "Avocado Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/avocado-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 235,
-     "price": 210,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-amla-oil",
-   "name": "Paramparik Life Amla Oil",
-   "displayName": "Amla Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/amla-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 190,
-     "price": 190,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-jojoba-oil",
-   "name": "Paramparik Life Jojoba Oil",
-   "displayName": "Jojoba Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/jojoba-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 220,
-     "price": 195,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-rosemary-oil",
-   "name": "Paramparik Life Rosemary Oil",
-   "displayName": "Rosemary Oil",
-   "brand": "Paramparik Life",
-   "category": "Essential Oils",
-   "image": "assets/products/rosemary-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "30-ml",
-     "label": "30 ml",
-     "mrp": 245,
-     "price": 220,
-     "available": true
-    }
-   ],
-   "categoryId": "essential-oils"
-  },
-  {
-   "id": "paramparik-life-khapli-wheat-flour",
-   "name": "Paramparik Life Khapli Wheat Flour",
-   "displayName": "Khapli Wheat Flour",
-   "brand": "Paramparik Life",
-   "category": "Flour",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "1-kg",
-     "label": "1 Kg",
-     "mrp": 190,
-     "price": 170,
-     "available": true
+      "id": "paramparik-life-avocado-oil",
+      "name": "Paramparik Life Avocado Oil",
+      "displayName": "Avocado Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/avocado-oil.jpg",
+      "description": "Nutrient-dense Avocado Oil (Avocado / Makhanphal ka Tel). Deeply moisturizing, rich in oleic acid and vitamins A, D, and E for dry skin and frizzy hair.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 235,
+          "price": 210,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Makhanphal ka Tel (Avocado Oil)"
     },
     {
-     "id": "5-kg",
-     "label": "5 Kg",
-     "mrp": 950,
-     "price": 850,
-     "available": true
-    }
-   ],
-   "categoryId": "flour"
-  },
-  {
-   "id": "paramparik-life-khapli-wheat",
-   "name": "Paramparik Life Khapli Wheat",
-   "displayName": "Khapli Wheat",
-   "brand": "Paramparik Life",
-   "category": "Grains, Pulses and Cereals",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
-    {
-     "id": "1-kg",
-     "label": "1 Kg",
-     "mrp": 160,
-     "price": 150,
-     "available": true
+      "id": "paramparik-life-amla-oil",
+      "name": "Paramparik Life Amla Oil",
+      "displayName": "Amla Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/amla-oil.jpg",
+      "description": "Traditional Amla Hair Oil (Amla ka Tel). Packed with vitamin C and antioxidants to strengthen follicles, cool the scalp, and maintain natural dark lustre.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 190,
+          "price": 190,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Amla ka Tel (Indian Gooseberry Oil)"
     },
     {
-     "id": "5-kg",
-     "label": "5 Kg",
-     "mrp": 800,
-     "price": null,
-     "available": false
-    }
-   ],
-   "categoryId": "grains-pulses-and-cereals"
-  },
-  {
-   "id": "paramparik-life-rosemary-hair-oil",
-   "name": "Paramparik Life Rosemary Hair Oil",
-   "displayName": "Rosemary Hair Oil",
-   "brand": "Paramparik Life",
-   "category": "Hair Care",
-   "image": "assets/products/rosemary-hair-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
+      "id": "paramparik-life-jojoba-oil",
+      "name": "Paramparik Life Jojoba Oil",
+      "displayName": "Jojoba Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/jojoba-oil.jpg",
+      "description": "Golden Jojoba Oil (Jojoba ka Tel). Lightweight liquid wax closely matching natural skin sebum—non-greasy hydration for face, beard, and scalp.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 220,
+          "price": 195,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Jojoba ka Tel (Golden Jojoba)"
+    },
     {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 480,
-     "price": 425,
-     "available": true
-    }
-   ],
-   "categoryId": "hair-care"
-  },
-  {
-   "id": "paramparik-life-red-onion-hair-oil",
-   "name": "Paramparik Life Red Onion Hair Oil",
-   "displayName": "Red Onion Hair Oil",
-   "brand": "Paramparik Life",
-   "category": "Hair Care",
-   "image": "assets/products/red-onion-hair-oil.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
+      "id": "paramparik-life-rosemary-oil",
+      "name": "Paramparik Life Rosemary Oil",
+      "displayName": "Rosemary Oil",
+      "brand": "Paramparik Life",
+      "category": "Essential Oils",
+      "image": "assets/products/rosemary-oil.jpg",
+      "description": "Pure Rosemary Essential Oil (Rosemary ka Tel). Invigorating herbal oil popular for mixing into hair oils for scalp stimulation and focus-boosting diffusion.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "30-ml",
+          "label": "30 ml",
+          "mrp": 245,
+          "price": 220,
+          "available": true
+        }
+      ],
+      "categoryId": "essential-oils",
+      "hindiName": "Rosemary ka Tel (Gulmehendi Arq)"
+    },
     {
-     "id": "200-ml",
-     "label": "200 ml",
-     "mrp": 330,
-     "price": 290,
-     "available": true
-    }
-   ],
-   "categoryId": "hair-care"
-  },
-  {
-   "id": "paramparik-life-herbal-hair-oil-mix",
-   "name": "Paramparik Life Herbal Hair Oil Mix",
-   "displayName": "Herbal Hair Oil Mix",
-   "brand": "Paramparik Life",
-   "category": "Hair Care",
-   "image": "assets/products/herbal-hair-oil-mix.jpg",
-   "description": "",
-   "tags": [],
-   "variants": [
+      "id": "paramparik-life-khapli-wheat-flour",
+      "name": "Paramparik Life Khapli Wheat Flour",
+      "displayName": "Khapli Wheat Flour",
+      "brand": "Paramparik Life",
+      "category": "Utility Oils & Pantry",
+      "image": null,
+      "description": "Stone-ground Khapli Wheat Flour (Khapli Gehu ka Atta). Ancient low-gluten Emmer wheat atta that makes soft, wholesome, easy-to-digest rotis.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "1-kg",
+          "label": "1 Kg",
+          "mrp": 190,
+          "price": 170,
+          "available": true
+        },
+        {
+          "id": "5-kg",
+          "label": "5 Kg",
+          "mrp": 950,
+          "price": 850,
+          "available": true
+        }
+      ],
+      "categoryId": "utility-pantry",
+      "hindiName": "Khapli Gehu ka Atta (Emmer Wheat Flour)"
+    },
     {
-     "id": "100-gm",
-     "label": "100 gm",
-     "mrp": 225,
-     "price": 195,
-     "available": true
-    }
-   ],
-   "categoryId": "hair-care"
-  },
-  {
-   "id": "paramparik-life-jaggery-powder",
-   "name": "Paramparik Life Jaggery Powder",
-   "displayName": "Jaggery Powder",
-   "brand": "Paramparik Life",
-   "category": "Natural Sweetener",
-   "image": null,
-   "description": "",
-   "tags": [],
-   "variants": [
+      "id": "paramparik-life-khapli-wheat",
+      "name": "Paramparik Life Khapli Wheat",
+      "displayName": "Khapli Wheat",
+      "brand": "Paramparik Life",
+      "category": "Utility Oils & Pantry",
+      "image": null,
+      "description": "Whole heritage Khapli Wheat grains (Khapli Gehu). Unpolished, fiber-rich Emmer wheat ideal for fresh home milling, daliya, and traditional recipes.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "1-kg",
+          "label": "1 Kg",
+          "mrp": 160,
+          "price": 150,
+          "available": true
+        },
+        {
+          "id": "5-kg",
+          "label": "5 Kg",
+          "mrp": 800,
+          "price": null,
+          "available": false
+        }
+      ],
+      "categoryId": "utility-pantry",
+      "hindiName": "Khapli Gehu (Emmer Wheat Grains)"
+    },
     {
-     "id": "500-gm",
-     "label": "500 gm",
-     "mrp": 110,
-     "price": 90,
-     "available": true
+      "id": "paramparik-life-rosemary-hair-oil",
+      "name": "Paramparik Life Rosemary Hair Oil",
+      "displayName": "Rosemary Hair Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/rosemary-hair-oil.jpg",
+      "description": "Ready-to-use Rosemary Hair Oil (Rosemary Baal ka Tel). Blended for direct scalp massage to support thicker-looking hair and reduce hair fall.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 480,
+          "price": 425,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Rosemary Baal ka Tel (Rosemary Hair Oil)"
+    },
+    {
+      "id": "paramparik-life-red-onion-hair-oil",
+      "name": "Paramparik Life Red Onion Hair Oil",
+      "displayName": "Red Onion Hair Oil",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/red-onion-hair-oil.jpg",
+      "description": "Sulphur-rich Red Onion Hair Oil (Lal Pyaz ka Tel). Formulated to nourish weak roots, minimize hair fall, and promote fuller, healthier hair.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "200-ml",
+          "label": "200 ml",
+          "mrp": 330,
+          "price": 290,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Lal Pyaz ka Tel (Onion Hair Oil)"
+    },
+    {
+      "id": "paramparik-life-herbal-hair-oil-mix",
+      "name": "Paramparik Life Herbal Hair Oil Mix",
+      "displayName": "Herbal Hair Oil Mix",
+      "brand": "Paramparik Life",
+      "category": "Hair & Massage Oils",
+      "image": "assets/products/herbal-hair-oil-mix.jpg",
+      "description": "Traditional multi-herb Hair Oil Mix (Jadi Booti Baal ka Tel). Slow-infused blend of classic Ayurvedic herbs for complete scalp care and strong roots.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "100-gm",
+          "label": "100 gm",
+          "mrp": 225,
+          "price": 195,
+          "available": true
+        }
+      ],
+      "categoryId": "hair-massage-oils",
+      "hindiName": "Jadi Booti Baal ka Tel (Herbal Hair Oil)"
+    },
+    {
+      "id": "paramparik-life-jaggery-powder",
+      "name": "Paramparik Life Jaggery Powder",
+      "displayName": "Jaggery Powder",
+      "brand": "Paramparik Life",
+      "category": "Utility Oils & Pantry",
+      "image": null,
+      "description": "Chemical-free Jaggery Powder (Desi Gud / Shakkar). Unrefined sugarcane sweetener rich in natural minerals for chai, kheer, laddoos, and everyday cooking.",
+      "tags": [],
+      "variants": [
+        {
+          "id": "500-gm",
+          "label": "500 gm",
+          "mrp": 110,
+          "price": 90,
+          "available": true
+        }
+      ],
+      "categoryId": "utility-pantry",
+      "hindiName": "Desi Gud Powder (Shakkar)"
     }
-   ],
-   "categoryId": "natural-sweetener"
-  }
- ]
+  ]
 }

@@ -47,16 +47,16 @@ window.PL_CONFIG = {
 
   // Category thumbnails: a photo path, otherwise a line icon is used.
   categoryImages: {
-    'cold-pressed-edible-oil': 'assets/products/mustard-oil.jpg',
-    'cold-pressed-essential-oil': 'assets/products/almond-oil.jpg',
+    'edible-oils': 'assets/products/mustard-oil.jpg',
     'essential-oils': 'assets/products/lavender-oil.jpg',
-    'hair-care': 'assets/products/red-onion-hair-oil.jpg',
-    'body-skin-care': 'assets/products/massage-oil.jpg'
+    'hair-massage-oils': 'assets/products/massage-oil.jpg',
+    'utility-pantry': 'assets/products/almond-oil.jpg'
   },
   categoryIcons: {
-    'a2-desi-ghee': 'jar', 'body-skin-care': 'lotus', 'cold-pressed-edible-oil': 'bottle',
-    'cold-pressed-essential-oil': 'dropper', 'essential-oils': 'dropper', 'flour': 'sack',
-    'grains-pulses-and-cereals': 'wheat', 'hair-care': 'hair', 'natural-sweetener': 'cube'
+    'edible-oils': 'bottle',
+    'essential-oils': 'dropper',
+    'hair-massage-oils': 'hair',
+    'utility-pantry': 'jar'
   },
 
   // Hero composition uses real product photos (ids from the catalogue)
