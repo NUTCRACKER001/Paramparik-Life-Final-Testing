@@ -32,3 +32,4 @@ Thumbs.db
 .vercel/
 node_modules/
 dist/
+.vercel

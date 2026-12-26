@@ -5,8 +5,8 @@
   "outputDirectory": "dist",
   "regions": ["sin1"],
   "functions": {
-    "api/shop.py": {
-      "includeFiles": "{backend/**,api/index.py,data/catalogue.json,assets/brand/logo.png}",
+    "api/index.py": {
+      "includeFiles": "{backend/**,data/catalogue.json,assets/brand/logo.png}",
       "excludeFiles": "{tests/**,test/**,data/*.db*,data/*.xlsx,scripts/**,admin/**,server/**,node_modules/**}"
     },
     "api/portal.js": {
@@ -53,7 +53,7 @@
     },
     {
       "source": "/api/(.*)",
-      "destination": "/api/shop?__path=$1"
+      "destination": "/api/index?__path=$1"
     }
   ],
   "headers": [
