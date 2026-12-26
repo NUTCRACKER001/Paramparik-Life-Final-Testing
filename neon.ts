@@ -2,10 +2,19 @@ import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
   // Declare your Neon services here
-  auth: false,
+  auth: true,
+  preview: {
+    realtime: true,
+  },
   buckets: {
     // "private" is the default; use "public_read" for anonymous reads
     uploads: { access: "private" },
+  },
+  functions: {
+    storefront: {
+      name: "paramparik-storefront-live",
+      source: "neon-functions/storefront.ts",
+    },
   },
   // Branch policy: per-branch tuning
   branch: (branch) => {

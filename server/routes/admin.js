@@ -565,6 +565,21 @@ r.get('/customers/:phone', need('customers.view'), async (req, res) => {
   res.json({ orders, favourites: fav });
 });
 
+/* ======================= NEON SERVICES (Auth + Realtime) ======================= */
+r.get('/neon-auth', need('settings.view'), async (req, res) => {
+  const na = config.neonAuth();
+  res.json({ enabled: Boolean(na.baseUrl), baseUrl: na.baseUrl || null, jwksUrl: na.jwksUrl || null });
+});
+r.get('/realtime/config', need('orders.view'), async (req, res) => {
+  const rt = config.realtime();
+  res.json({ enabled: Boolean(rt.url && rt.secret), url: rt.url || null });
+});
+r.post('/realtime/live', need('orders.view'), async (req, res) => {
+  const sealed = await require('../realtime').sealRecentOrders();
+  if (!sealed) return res.status(503).json({ error: 'Neon Realtime is not configured.' });
+  res.json(sealed);
+});
+
 /* ======================= SETTINGS, BRANCHES, MAINTENANCE, HANDOVER ======================= */
 require('./catalogue')(r, (f) => f, baseUrl);
 require('./delivery')(r);

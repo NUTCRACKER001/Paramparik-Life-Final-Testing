@@ -126,4 +126,14 @@ const maps = (env = process.env) => ({ tiles: str(env, 'MAP_TILES_URL') || 'http
 // Nothing is connected until a provider is named. Each has a daily limit of questions, so a mistake can't run up a bill.
 const liveData = (env = process.env) => { const one = (k, keyless, limit) => { const provider = str(env, `${k}_PROVIDER`).toLowerCase(); return { provider, key: str(env, `${k}_API_KEY`), url: noSlash(str(env, `${k}_URL`)), needsKey: !keyless.includes(provider), limit: Number(str(env, `${k}_DAILY_LIMIT`)) || limit }; }; return { weather: one('WEATHER', ['open-meteo'], 900), traffic: one('TRAFFIC', [], 2000), routing: one('ROUTING', ['osrm'], 2000) }; };
 
-module.exports = { live: liveData, maps, ENVS, envName, app, build, database, mail, storage, check, report, redact, maskEmail, dbHost, isLocalHost, plainHost, DB_MESSAGES };
+const neonAuth = (env = process.env) => ({
+  baseUrl: noSlash(str(env, 'NEON_AUTH_BASE_URL')),
+  jwksUrl: str(env, 'NEON_AUTH_JWKS_URL'),
+});
+
+const realtime = (env = process.env) => ({
+  url: str(env, 'NEON_REALTIME_URL'),
+  secret: str(env, 'NEON_REALTIME_SECRET'),
+});
+
+module.exports = { live: liveData, maps, neonAuth, realtime, ENVS, envName, app, build, database, mail, storage, check, report, redact, maskEmail, dbHost, isLocalHost, plainHost, DB_MESSAGES };
